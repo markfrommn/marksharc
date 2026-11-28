@@ -1,11 +1,11 @@
-# Local only: ignored by .gitignore (spec 6.2). See docs/DEVELOPING.md.
+# Settings source for a rendered cwf or cwft profile (spec 6.17, docs/DEVELOPING.md).
+# "marksharc ai profile cwf|cwft [variant]" copies this file to the repository root.
+# A line tagged "# variant: NAME" is copied only when that variant is selected.
 repo_version: 2
 ai:
   profile:
-    # For the phase-lite workflow
-    - preset/generic-lite
-    # For the phase "full" workflow
-    #- preset/generic
+    - preset/generic-lite # variant: lite
+    - preset/generic # variant: full
     - cap/gha
   values:
     repo_display: marksharc

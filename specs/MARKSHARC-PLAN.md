@@ -25,7 +25,7 @@ deliver the renderer, command specs, and Carapace wiring.
 - A missing optional tool or directory never breaks startup.
 - Portable code contains no personal values (user, host, org, or site names; home paths). They come from the overlay.
 - The framework checkout is never written to at run time. State goes to `~/.cache/marksharc` and `~/.local/state/marksharc`.
-- No agent configuration is committed to `marksharc` (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.omp/`, `.cwf*` stay ignored). The workflow tool is `cwf`, not `cwft`.
+- No rendered agent configuration is committed to `marksharc` (`.claude/`, `.agents/`, `.omp/`, `.cwf*` and rendered root files stay ignored). The root `AGENTS.md` and `CLAUDE.md` are tracked only as links to the generic guide `ai/AGENTS.md` (spec 6.17). The workflow tool is `cwf`; `cwft` is supported by the same command but untested.
 - Every behaviour change ships with a spec. Tests use a temporary HOME and command stubs, never real services.
 - Config files use the line-directive format from spec section 6.5. No TOML or YAML parser is required on a host.
 - Each PR leaves the author's hosts working. Changes land on the Mac first, then sol.
@@ -59,7 +59,7 @@ Ordered execution sequence for the remaining open work (excluding Deferred [DEV-
 | 7                                                | W2    | [DEV-66](https://linear.app/psols/issue/DEV-66) | marksharc          | Backlog     | Eliminate 5 s Linux startup timeout waits across five `doctor_spec.sh` cases (coordinate with [DEV-67](https://linear.app/psols/issue/DEV-67)) |
 | 8                                                | W3 Bug | [DEV-70](https://linear.app/psols/issue/DEV-70) | marksharc         | Backlog     | Fix `pager` module overwriting `MANPATH` and hiding Homebrew / PATH-derived man pages                                     |
 | 9                                                | P2.7  | [DEV-47](https://linear.app/psols/issue/DEV-47) | marksharc          | In Progress | Final user documentation, generated module reference CI check, and bug/gap doc closeout                                   |
-| 10                                               | L5    | [DEV-64](https://linear.app/psols/issue/DEV-64) | marksharc          | Backlog     | Public provider-neutral `AGENTS.md` (cwf-swappable) without tracking personal agent config                                |
+| 10                                               | L5    | [DEV-64](https://linear.app/psols/issue/DEV-64) | marksharc          | In Review   | Public provider-neutral `AGENTS.md` (cwf-swappable) without tracking personal agent config                                |
 | 11                                               | WX    | [DEV-73](https://linear.app/psols/issue/DEV-73) | marksharc          | Backlog     | 1–2 week daily-use UX retrospective (including Carapace default UI / bridges / excludes evaluation)                       |
 | 12                                               | WY    | [DEV-59](https://linear.app/psols/issue/DEV-59) | mark-desktop-files | Backlog     | Remove retired shell startup code from `mark-desktop-files`, leaving only the overlay                                     |
 | 13                                               | WZ    | [DEV-88](https://linear.app/psols/issue/DEV-88) | mark-desktop-files | Backlog     | Spec Closeout                                                                                                             |
@@ -1272,26 +1272,30 @@ on the Mac and sol is a manual acceptance step after merge.
 
 **Outcome:** Completed in [PR #35](https://github.com/markfrommn/marksharc/pull/35) and marked Done in Linear.
 
-#### L5 — Generic agent instructions for the public repo ([DEV-64](https://linear.app/psols/issue/DEV-64)) — Backlog
+#### L5 — Generic agent instructions for the public repo ([DEV-64](https://linear.app/psols/issue/DEV-64)) — In Review
 
 - **Repo:** marksharc
 - **Estimate:** 1
 - **Depends on:** P2.7 ([DEV-47](https://linear.app/psols/issue/DEV-47)), P3.12 ([DEV-77](https://linear.app/psols/issue/DEV-77)), W3 ([DEV-73](https://linear.app/psols/issue/DEV-73))
 - **Linear milestone:** `6. Cleanup/Wrapup`
+- **Task plan:** [DEV-64-PLAN.md](DEV-64-PLAN.md)
 
 **Goal:** Offer a provider-neutral `AGENTS.md` without committing personal agent configuration while keeping a cwf phase/phase-lite workflow swappable.
 
 **Scope**
 
-- Decide the file name and content; revisit the `.gitignore` rule.
+- `ai/AGENTS.md`, generated from a template and the repository's guidance slots, with the root `AGENTS.md` and `CLAUDE.md` tracked as links to it.
+- `marksharc ai profile generic|cwf|cwft [variant]` and `marksharc ai render` (spec 6.17).
+- The ignore rules still keep every render out; the settings source moves to `ai/cwf-settings.yaml`.
 
 **Tests**
 
-- None.
+- `tests/spec/zsh/ai_spec.sh` for the command, with stub workflow tools; `tests/spec/repo/hygiene_spec.sh` for the tracked links, the ignore rules and a current guide.
 
 **Done when**
 
 - The file exists and the ignore rule still keeps personal agent config out.
+- Switching profiles leaves `git status` empty and gives `git add -A` and `git add -u` nothing to stage.
 
 #### L8 — Declarative completions for marksharc, launch, and cwf-new ([DEV-84](https://linear.app/psols/issue/DEV-84)) — In Progress
 

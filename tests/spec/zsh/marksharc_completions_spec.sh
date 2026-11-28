@@ -30,10 +30,10 @@ compinit -i -D
 marksharc() { printf '%s\n' "$*" >> "$OPLOG"; }
 DATA
 
-    local typed=$'marksharc --ver\t\nmarksharc relo\t --ver\t\nmarksharc sync ti\t st\t\nmarksharc hosts po\t --source h\t\nmarksharc hosts re\t al\t\nmarksharc hosts he\t\nmarksharc module en\t custom-\t\nmarksharc inst\t demo-\t\nmarksharc upda\t --only custom-\t\nmarksharc push be\t\nmarksharc doctor --ver\t\nexit\n'
+    local typed=$'marksharc --ver\t\nmarksharc relo\t --ver\t\nmarksharc sync ti\t st\t\nmarksharc hosts po\t --source h\t\nmarksharc hosts re\t al\t\nmarksharc hosts he\t\nmarksharc module en\t custom-\t\nmarksharc inst\t demo-\t\nmarksharc upda\t --only custom-\t\nmarksharc push be\t\nmarksharc doctor --ver\t\nmarksharc ai pr\t ge\t\nmarksharc ai profile cwft f\t\nmarksharc ai re\t --ch\t\nexit\n'
     PTY_INPUT=$typed ms_pty MARKSHARC_HOME="$MARKSHARC_ROOT" MARKSHARC_CONFIG="$HOME/config" \
       MARKSHARC_HOST=test XDG_CACHE_HOME="$HOME/.cache" -di || { cat "$TEST_ROOT/out"; return 1; }
-    local expected=$'--version\nreload --verbose\nsync timer status\nhosts populate --source hc\nhosts remove alpha\nhosts help\nmodule enable custom-mod\ninstall demo-tool\nupdate --only custom-step\npush beta\ndoctor --ver'
+    local expected=$'--version\nreload --verbose\nsync timer status\nhosts populate --source hc\nhosts remove alpha\nhosts help\nmodule enable custom-mod\ninstall demo-tool\nupdate --only custom-step\npush beta\ndoctor --ver\nai profile generic\nai profile cwft full\nai render --check'
     [[ $(<"$OPLOG") == "$expected" ]] || { cat "$TEST_ROOT/out" "$OPLOG"; return 2; }
   }
   It 'completes root flags, subcommand hierarchy, choices, and dynamic modules, hosts, installers, and update steps without leaking root flags'

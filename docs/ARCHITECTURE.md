@@ -69,6 +69,7 @@ core/
 modules/<name>/          one directory per module
 templates/overlay/       skeleton for a new overlay
 tests/                   suites, lint, e2e scripts, support tools
+ai/                      agent guide, its template and slots, workflow-tool settings
 docs/  specs/  memory/
 ```
 

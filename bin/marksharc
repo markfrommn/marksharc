@@ -29,6 +29,11 @@ Commands:
   module list                   list modules with their status
   module enable <name>          enable a module in the overlay's config.conf
   module disable <name>         disable a module in the overlay's config.conf
+  ai profile                    print this repository's agent instruction profile
+  ai profile generic            return to the committed generic agent guide
+  ai profile cwf [<variant>]    switch to a rendered cwf workflow profile
+  ai profile cwft [<variant>]   switch to a rendered cwft workflow profile
+  ai render [--check]           regenerate ai/AGENTS.md from its template and slots
   uninstall [--purge] [--yes]   restore the backed-up dotfiles and remove the stub
   version                       print the version
   help                          print this help

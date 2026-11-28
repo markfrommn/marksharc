@@ -117,11 +117,12 @@ inside an agent or a script go wrong:
   detached, throttled notify fetch and print a cached behind notice; batch and agent
   startup stays quiet and offline. Tests disable notify unless explicitly exercising it.
 - The framework checkout is never written at run time.
-- Agent configuration is never committed. `.gitignore` keeps `AGENTS.md`,
-  `CLAUDE.md`, `.claude/`, `.agents/`, `.omp/`, `.codex/`, `.cursor/`,
+- No rendered agent configuration is committed. The root `AGENTS.md` and
+  `CLAUDE.md` are tracked only as links to `ai/AGENTS.md`. `.gitignore` keeps
+  rendered root files, `.claude/`, `.agents/`, `.omp/`, `.codex/`, `.cursor/`,
   `.vscode/`, `.cwf*` and `docs/COMMON-WORKFLOW.md` out, and
   `tests/spec/repo/hygiene_spec.sh` checks it. Keep the agent block last in
-  `.gitignore`.
+  `.gitignore`. See [Agent instructions and workflow profiles](#agent-instructions-and-workflow-profiles).
 
 [DESIGN-RULES.md](DESIGN-RULES.md) explains the fourteen design rules; section 10 of
 [the specification](../specs/MARKSHARC-SPEC.md) states them.
@@ -133,60 +134,76 @@ inside an agent or a script go wrong:
 - Use Conventional Commit subjects (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `ci:`).
 - Add a line to `CHANGELOG.md` under `Unreleased` for user-visible changes.
 
-## Workflow tooling (cwf), set up by hand
+## Agent instructions and workflow profiles
 
-The `cwf` workflow tool renders agent definitions into a working copy. Its
-settings file and everything it renders stay local; none of it is committed.
+`ai/AGENTS.md` is the guide for AI coding agents. The root `AGENTS.md` and `CLAUDE.md` are
+links to it, so an agent that opens a fresh clone finds it with no setup. Section 6.17 of
+[the specification](../specs/MARKSHARC-SPEC.md) is the contract for everything in this section.
 
-1. Write `.cwf-settings.yaml` at the repository root:
+| File | What it is |
+| --- | --- |
+| `ai/ext/slots/root_*.md` | The repository's own guidance: overview, authority notes, rules, code base and toolchain. Edit these. |
+| `ai/AGENTS.md.template` | The guide's skeleton. A `<!-- slot: NAME -->` line pulls in one slot. |
+| `ai/AGENTS.md` | Generated. Do not edit it. |
+| `ai/cwf-settings.yaml` | Settings for a rendered workflow profile. |
 
-   ```yaml
-   repo_version: 1
-   ai:
-     profile:
-       - preset/generic
-       - cap/gha
-     values:
-       repo_display: marksharc
-       plan_docs: specs/*-PLAN*.md
-       authority_docs: specs/MARKSHARC-SPEC.md
-       verify: "tests/check (lint, zsh suite, repository suite); CI runs the same on macOS and Ubuntu"
-       test_stack: "ShellSpec 0.28.1 via tests/run-tests; tests/lint for zsh -n, shellcheck, fish --no-execute and fish_indent --check"
-       ports: "n/a (shell framework, no server)"
-       github_org: <github-org>
-       linear_workspace: <linear-workspace-url>
-       linear_mcp: <linear-mcp-server-name>
-       linear_team: <linear-team-key>
-       linear_projects:
-         - "[MarkSharc](<linear-project-url>)"
-   ```
+After you change a slot or the template, regenerate the guide and commit the result:
 
-2. Render the agent definitions:
+```sh
+marksharc ai render
+```
 
-   ```sh
-   cwf ai install
-   ```
+`tests/spec/repo/hygiene_spec.sh` fails when `ai/AGENTS.md` is stale.
 
-   This writes `AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/` and the other
-   agent trees, `docs/COMMON-WORKFLOW.md`, and a cwf block in `.gitignore`. It
-   seeds `memory/MEMORY.md` if it is missing.
+Keep the slots short and free of `{{`. The workflow tool renders the same slots into several
+root files, and it warns when one of them passes 16384 bytes; the largest is close to that
+today. Move reference material to a page under `docs/` and leave a one-line pointer.
 
-3. Check the result:
+### Switching to a workflow profile
 
-   ```sh
-   git status --short     # expect no new files; at most a moved .gitignore block
-   cwf ai status          # render integrity
-   cwf status             # repository checks
-   ```
+The `cwf` workflow tool can replace the generic guide with a rendered profile: agent
+definitions, skills and a workflow guide for several agent harnesses. If you use it, switch a
+work tree with one command:
 
-   The first `cwf ai install` appends a `cwf-ai` block after the agent block in
-   `.gitignore`. In a fresh clone the committed `.gitignore` already has it in
-   place. If the agent block is ever not last, move it back to the end (cwf's
-   block re-includes `.claude/hooks/`), then run
-   `tests/run-tests --shell sh spec/repo/hygiene_spec.sh`. `cwf ai refresh`
-   keeps the existing order.
+```sh
+marksharc ai profile cwf          # the phase-lite workflow
+marksharc ai profile cwf full     # the full phase workflow
+marksharc ai profile cwft         # the same, rendered by cwft
+marksharc ai profile generic      # back to the committed state
+marksharc ai profile              # print the active profile
+```
 
-4. After a template or settings change, run `cwf ai refresh` and repeat step 3.
+Run it anywhere inside the work tree you want to change. Use that work tree's own
+`bin/marksharc` when your installed copy is older than the change you are working on.
 
-Memory notes live in `memory/`; `cwf ai memory new` writes one and
+A rendered profile writes `AGENTS.md`, `CLAUDE.md`, `AGENTS.override.md` and similar root files,
+the agent directories (`.claude/`, `.agents/`, `.codex/`, `.omp/`, `.vscode/`) and
+`docs/COMMON-WORKFLOW.md`. The
+command also writes an ignored copy of the settings and of `ai/ext/` at the root, for the tool to
+read. None of this is committed, and git does not see the switch:
+
+- The last block of `.gitignore` ignores everything a profile writes.
+- The two root links are tracked. While a profile is active the command sets git's skip-worktree
+  bit on them, so `git status`, `git add -A` and `git add -u` ignore the files that replaced
+  them, and a commit still carries the links. `git ls-files -v AGENTS.md CLAUDE.md` shows `S`
+  while the bit is set.
+- The tool rewrites its own block in `.gitignore`. The command puts the file back as it was.
+
+Check a switch with `git status --short`, which prints nothing, and with `cwf ai status`.
+
+Things to know:
+
+- A new work tree starts in the generic profile. `cwf ai install` refuses to run there, because
+  the root links are not its own files. Use `marksharc ai profile cwf`.
+- To change the settings or the guidance of an active profile, edit `ai/cwf-settings.yaml` or
+  `ai/ext/` and run the profile command again. It overwrites its copies at the root.
+- The command never overwrites a `.cwf-settings.yaml` or `.cwf/ai/ext/` that it did not write.
+  Move a hand-written one away, then switch.
+- If a pull or a branch switch changes the root links themselves while a profile is active, git
+  stops and names them. Run `marksharc ai profile generic`, repeat the git command, and switch
+  back.
+- `cwft` has not caught up with `cwf`. Version 0.2.0 rejects the settings source, and the command
+  then returns to the generic profile. The `cwft` path is covered by stub tests only.
+
+Memory notes live in `memory/`. With a `cwf` profile active, `cwf ai memory new` writes one and
 `cwf ai memory index` rebuilds `memory/MEMORY.md`. `memory/local/` is ignored.

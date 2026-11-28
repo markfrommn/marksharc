@@ -1,0 +1,402 @@
+#!/usr/bin/env zsh
+# marksharc ai profile [generic | cwf [<variant>] | cwft [<variant>]] | render [--check]
+# (spec 6.17).
+#
+# Both actions work on the git work tree that contains the current directory, not on the
+# checkout this file belongs to. "render" builds ai/AGENTS.md from ai/AGENTS.md.template and the
+# slots in ai/ext/slots/. "profile" swaps the two tracked root links (AGENTS.md and CLAUDE.md,
+# both pointing at ai/AGENTS.md) for a render by the cwf or cwft workflow tool, and back. The
+# skip-worktree bit hides the replaced links from git, and the work tree's .gitignore is put back
+# byte for byte after every switch, so git status stays as it was.
+#
+# Files are read as data: nothing read from the work tree is evaluated.
+
+emulate -L zsh
+setopt no_unset pipe_fail no_local_traps
+
+links=( AGENTS.md CLAUDE.md )
+link_target=ai/AGENTS.md
+template=ai/AGENTS.md.template
+state_name=.marksharc-ai-profile
+variant_re='[[:space:]]#[[:space:]]*variant:[[:space:]]*([a-z][a-z0-9-]*)[[:space:]]*$'
+name_re='^[a-z][a-z0-9-]*$'
+rerun="run 'marksharc ai profile generic'"
+git_busy="run 'marksharc ai profile generic' again once git is free (another git command may be running, or an index.lock may be left over)"
+
+say() { print -ru2 -- "marksharc ai: $*"; }
+die() { say "$@"; exit 1; }
+usage_text() {
+    print -r -- "Usage: marksharc ai profile"
+    print -r -- "       marksharc ai profile generic"
+    print -r -- "       marksharc ai profile cwf [<variant>]"
+    print -r -- "       marksharc ai profile cwft [<variant>]"
+    print -r -- "       marksharc ai render [--check]"
+}
+help() { usage_text; exit 0; }
+usage() {
+    [[ -n ${1-} ]] && say "$1"
+    usage_text >&2
+    exit 2
+}
+
+# slurp FILE: REPLY is the exact content of FILE, trailing newlines included.
+slurp() {
+    REPLY=$(command cat -- "$1" && print -n x) || return 1
+    REPLY=${REPLY%x}
+}
+
+# find_root FILE: root is the top of the current git work tree, which must have FILE.
+find_root() {
+    whence -p git > /dev/null || die "git is not on PATH"
+    root=$(command git rev-parse --show-toplevel 2> /dev/null) || root=
+    [[ -n $root ]] || die "not inside a git work tree: $PWD"
+    [[ -f $root/$1 ]] || die "$root has no $1, so it is not a repository this command manages"
+}
+
+git_root() { command git -C "$root" "$@"; }
+
+# --- render ------------------------------------------------------------------------------
+
+# render_text: REPLY is the generic guide built from the template and its slots.
+render_text() {
+    local tmpl=$root/$template line slot_file slot first last i
+    local -a out tlines slines
+    slurp "$tmpl" || die "cannot read $tmpl"
+    tlines=( "${(@ps:\n:)REPLY}" )
+    for line in "${tlines[@]}"; do
+        if [[ $line =~ '^<!-- slot: ([a-z][a-z0-9_]*) -->$' ]]; then
+            slot_file=$root/ai/ext/slots/${match[1]}.md
+            [[ -f $slot_file ]] || die "slot ${match[1]}: ai/ext/slots/${match[1]}.md is missing"
+            slurp "$slot_file" || die "slot ${match[1]}: cannot read ai/ext/slots/${match[1]}.md"
+            slot=$REPLY
+            [[ $slot != *'{{'* ]] || die "slot ${match[1]}: ai/ext/slots/${match[1]}.md contains {{, which the workflow tools read as a template expression"
+            slines=( "${(@ps:\n:)slot}" )
+            first=1 last=${#slines}
+            while (( first <= last )) && [[ -z ${slines[first]//[[:space:]]/} ]]; do (( first++ )); done
+            while (( last >= first )) && [[ -z ${slines[last]//[[:space:]]/} ]]; do (( last-- )); done
+            for (( i = first; i <= last; i++ )); do out+=( "${slines[i]}" ); done
+        else
+            out+=( "$line" )
+        fi
+    done
+    REPLY=${(pj:\n:)out}
+}
+
+cmd_render() {
+    local check=0 text dest tmp
+    case $# in
+        0) ;;
+        1)
+            case $1 in
+                -h|--help) help ;;
+                --check) check=1 ;;
+                *) usage "unknown argument: $1" ;;
+            esac
+            ;;
+        *) usage "too many arguments" ;;
+    esac
+    find_root "$template"
+    render_text
+    text=$REPLY
+    dest=$root/$link_target
+    if [[ -f $dest ]] && slurp "$dest" 2> /dev/null && [[ $REPLY == "$text" ]]; then
+        (( check )) || print -r -- "marksharc: ai/AGENTS.md is current"
+        return 0
+    fi
+    (( check )) && die "ai/AGENTS.md is out of date; run 'marksharc ai render'"
+    tmp=$root/ai/.AGENTS.md.render.$$
+    if ! { print -rn -- "$text" >| "$tmp" && command mv -f -- "$tmp" "$dest" } 2> /dev/null; then
+        command rm -f -- "$tmp"
+        die "cannot write $dest"
+    fi
+    print -r -- "marksharc: rendered ai/AGENTS.md"
+}
+
+# --- profile -----------------------------------------------------------------------------
+
+# read_state: st_tool and st_variant from the state file (empty without one).
+read_state() {
+    st_tool= st_variant=
+    local f=$root/$state_name rest=
+    [[ -e $f || -L $f ]] || return 0
+    [[ -f $f ]] && IFS=$' \t' read -r st_tool st_variant rest < "$f"
+    if [[ $st_tool != (cwf|cwft) || ! $st_variant =~ $name_re || -n $rest ]]; then
+        die "$state_name does not hold '<tool> <variant>'; check .cwf-settings.yaml, .cwf/ai/ext, .cwft-settings.yaml and .cwft/ai/ext, then delete $state_name"
+    fi
+}
+
+# manifests: reply is the tools that have a render (a .<tool>-ai-manifest.json) here.
+manifests() {
+    reply=()
+    local t
+    for t in cwf cwft; do
+        [[ -e $root/.$t-ai-manifest.json || -L $root/.$t-ai-manifest.json ]] && reply+=( "$t" )
+    done
+    return 0
+}
+
+# owned NAME: a manifest present here lists NAME as one of its paths ("path": "NAME").
+# The manifest is searched as text; it is never parsed or evaluated.
+owned() {
+    local t f pat="\"path\"[[:space:]]*:[[:space:]]*\"${1//./[.]}\""
+    for t in cwf cwft; do
+        f=$root/.$t-ai-manifest.json
+        [[ -f $f ]] && slurp "$f" 2> /dev/null && [[ $REPLY =~ $pat ]] && return 0
+    done
+    return 1
+}
+
+tracked() { [[ -n $(git_root ls-files -- "$1" 2> /dev/null) ]]; }
+skip_set() { [[ $(git_root ls-files -v -- "$1" 2> /dev/null) == [Ss]' '* ]]; }
+
+cmd_show() {
+    find_root "$link_target"
+    read_state
+    if [[ -n $st_tool ]]; then
+        print -r -- "$st_tool $st_variant"
+        return 0
+    fi
+    manifests
+    if (( ${#reply} )); then
+        print -r -- "${reply[1]} unmanaged"
+    else
+        print -r -- generic
+    fi
+}
+
+# is_generic: the committed state, with nothing to undo.
+is_generic() {
+    local name
+    [[ -z $st_tool ]] || return 1
+    manifests
+    (( ${#reply} == 0 )) || return 1
+    for name in "${links[@]}"; do
+        [[ -L $root/$name && $(command readlink -- "$root/$name") == "$link_target" ]] || return 1
+        skip_set "$name" && return 1
+    done
+    return 0
+}
+
+# select_variant: REPLY is ai/cwf-settings.yaml filtered for the variant.
+select_variant() {
+    local src=$root/ai/cwf-settings.yaml line
+    local -a lines out declared
+    [[ -f $src ]] || die "$root has no ai/cwf-settings.yaml, the settings source for a $tool profile"
+    slurp "$src" || die "cannot read $src"
+    lines=( "${(@ps:\n:)REPLY}" )
+    for line in "${lines[@]}"; do
+        if [[ $line =~ $variant_re ]]; then
+            (( ${declared[(Ie)${match[1]}]} )) || declared+=( "${match[1]}" )
+            [[ ${match[1]} == "$variant" ]] && out+=( "$line" )
+        else
+            out+=( "$line" )
+        fi
+    done
+    if (( ! ${declared[(Ie)$variant]} )); then
+        # A file without variants is used as it is, unless a variant was asked for.
+        if (( ${#declared} == 0 && ! variant_given )); then
+            return 0
+        fi
+        if (( ${#declared} )); then
+            die "variant $variant is not declared in ai/cwf-settings.yaml (declared: ${(j:, :)declared})"
+        fi
+        die "variant $variant is not declared in ai/cwf-settings.yaml (it declares no variants)"
+    fi
+    REPLY=${(pj:\n:)out}
+}
+
+# check_switch: everything that can be known before the first change.
+check_switch() {
+    local t name p
+    manifests
+    local -a owners=( "${reply[@]}" )
+    if [[ $tool != generic ]]; then
+        whence -p "$tool" > /dev/null || die "$tool is not on PATH; nothing was changed"
+    fi
+    for t in "${owners[@]}"; do
+        whence -p "$t" > /dev/null || die ".$t-ai-manifest.json shows a $t render, but $t is not on PATH to remove it; nothing was changed"
+    done
+    if [[ $tool != generic ]]; then
+        select_variant
+        settings_text=$REPLY
+        if [[ $st_tool != "$tool" ]]; then
+            for p in ".$tool-settings.yaml" ".$tool/ai/ext"; do
+                if [[ -e $root/$p || -L $root/$p ]]; then
+                    die "$p was not written by marksharc ai profile; move or delete it (the source is ai/cwf-settings.yaml or ai/ext/)"
+                fi
+            done
+        fi
+    fi
+    # A root path that is not a link must belong to a render that its tool will remove.
+    for name in "${links[@]}"; do
+        p=$root/$name
+        if [[ -e $p && ! -L $p ]] && ! owned "$name"; then
+            die "$name is not a link to $link_target and no workflow render's manifest names it; move or delete it; nothing was changed"
+        fi
+    done
+}
+
+# Saved before a switch, put back after it.
+gitignore_saved=0
+gitignore_bytes=
+status_before=()
+# Set while an install failure is being rolled back: what failed.
+rollback=
+
+save_tree() {
+    if [[ -f $root/.gitignore ]]; then
+        slurp "$root/.gitignore" || die "cannot read $root/.gitignore"
+        gitignore_bytes=$REPLY
+        gitignore_saved=1
+    fi
+    status_before=( "${(@f)$(git_root status --porcelain 2> /dev/null)}" )
+}
+
+restore_gitignore() {
+    local f=$root/.gitignore
+    if (( gitignore_saved )); then
+        if ! slurp "$f" 2> /dev/null || [[ $REPLY != "$gitignore_bytes" ]]; then
+            print -rn -- "$gitignore_bytes" >| "$f" || say "cannot restore $f"
+        fi
+    elif [[ -e $f ]]; then
+        command rm -f -- "$f"
+    fi
+}
+
+# fail MESSAGE: put .gitignore back and exit 1. During a rollback, say what failed first.
+fail() {
+    restore_gitignore
+    if [[ -n $rollback ]]; then
+        die "$rollback, and returning to generic stopped: $*"
+    fi
+    die "$@"
+}
+
+interrupted() {
+    trap - INT TERM HUP
+    restore_gitignore
+    say "interrupted during the switch; $rerun, then switch again"
+    exit 130
+}
+
+warn_status() {
+    local -a after new
+    after=( "${(@f)$(git_root status --porcelain 2> /dev/null)}" )
+    new=( "${(@)after:|status_before}" )
+    new=( "${(@)new:#}" )
+    (( ${#new} )) || return 0
+    say "warning: git status shows entries that were not there before the switch:"
+    print -rl -u2 -- "  ${^new[@]}"
+}
+
+# to_generic: remove any render and restore the committed links.
+to_generic() {
+    local t name p
+    local -a stuck=()
+    manifests
+    for t in "${reply[@]}"; do
+        ( builtin cd -- "$root" && command "$t" ai remove --force ) || fail "'$t ai remove --force' failed; the render is still in place"
+        command rm -f -- "$root/.$t-ai-manifest.json"
+    done
+    if [[ -n $st_tool ]]; then
+        command rm -f -- "$root/.$st_tool-settings.yaml"
+        command rm -rf -- "$root/.$st_tool/ai/ext"
+        command rmdir -- "$root/.$st_tool/ai" 2> /dev/null
+        command rmdir -- "$root/.$st_tool" 2> /dev/null
+    fi
+    for name in "${links[@]}"; do
+        [[ -e $root/$name && ! -L $root/$name ]] && stuck+=( "$name" )
+    done
+    if (( ${#stuck} )); then
+        fail "not a link to $link_target and not removed by a workflow tool: ${stuck[*]}; remove it, then $rerun"
+    fi
+    for name in "${links[@]}"; do
+        p=$root/$name
+        if [[ -L $p ]]; then
+            command rm -f -- "$p" || fail "cannot replace $name; $rerun"
+        fi
+        command ln -s -- "$link_target" "$p" || fail "cannot create the link $name; $rerun"
+        if tracked "$name"; then
+            git_root update-index --no-skip-worktree -- "$name" || fail "cannot clear the skip-worktree bit of $name; $git_busy"
+        fi
+    done
+    command rm -f -- "$root/$state_name"
+    st_tool= st_variant=
+}
+
+# render_profile: replace the links with the tool's render.
+render_profile() {
+    local name
+    for name in "${links[@]}"; do
+        if tracked "$name"; then
+            git_root update-index --skip-worktree -- "$name" || fail "cannot set the skip-worktree bit of $name; $git_busy"
+        fi
+        command rm -f -- "$root/$name" || fail "cannot remove the link $name; $rerun"
+    done
+    st_tool=$tool st_variant=$variant
+    if ! {
+        print -rn -- "$settings_text" >| "$root/.$tool-settings.yaml" &&
+        if [[ -d $root/ai/ext ]]; then
+            command mkdir -p -- "$root/.$tool/ai" &&
+            command cp -RL -- "$root/ai/ext" "$root/.$tool/ai/ext"
+        fi &&
+        print -r -- "$tool $variant" >| "$root/$state_name"
+    }; then
+        rollback="cannot write the $tool settings and extension copy"
+        to_generic
+        rollback=
+        fail "cannot write the $tool settings and extension copy; returned to generic"
+    fi
+    if ! ( builtin cd -- "$root" && command "$tool" ai install --force ); then
+        rollback="'$tool ai install --force' failed"
+        to_generic
+        rollback=
+        fail "'$tool ai install --force' failed; returned to generic"
+    fi
+}
+
+cmd_profile() {
+    tool= variant=lite variant_given=0 settings_text=
+    (( $# == 0 )) && { cmd_show; return; }
+    [[ $1 == (-h|--help) ]] && help
+    (( $# <= 2 )) || usage "too many arguments"
+    tool=$1
+    case $tool in
+        generic) (( $# == 1 )) || usage "generic takes no variant" ;;
+        cwf|cwft)
+            if (( $# == 2 )); then
+                [[ $2 =~ $name_re ]] || usage "invalid variant name: $2"
+                variant=$2 variant_given=1
+            fi
+            ;;
+        *) usage "unknown profile: $tool" ;;
+    esac
+    find_root "$link_target"
+    read_state
+    if [[ $tool == generic ]] && is_generic; then
+        print -r -- "marksharc: ai profile generic"
+        return 0
+    fi
+    check_switch
+    save_tree
+    # An interrupted tool must not leave its .gitignore edits behind as the next baseline.
+    trap interrupted INT TERM HUP
+    to_generic
+    [[ $tool == generic ]] || render_profile
+    restore_gitignore
+    trap - INT TERM HUP
+    warn_status
+    if [[ $tool == generic ]]; then
+        print -r -- "marksharc: ai profile generic"
+    else
+        print -r -- "marksharc: ai profile $tool $variant"
+    fi
+}
+
+case ${1-} in
+    profile) shift; cmd_profile "$@" ;;
+    render) shift; cmd_render "$@" ;;
+    -h|--help|help) help ;;
+    '') usage ;;
+    *) usage "unknown action: $1" ;;
+esac

@@ -32,12 +32,16 @@ set -ga _ms_fish_completion_paths "$rendered_fish"
 
 # marksharc subcommands, flags, choices, and dynamic kinds
 set -l subcommands (complete -C 'marksharc ' | string replace -r '\t.*' '')
-@test "marksharc completes its subcommands" (count $subcommands) -eq 13
+@test "marksharc completes its subcommands" (count $subcommands) -eq 14
 @test "reload is offered" (contains -- reload $subcommands; and echo yes) = yes
 @test "push is offered" (contains -- push $subcommands; and echo yes) = yes
 @test "hosts is offered" (contains -- hosts $subcommands; and echo yes) = yes
 @test "subcommands are not offered twice" (count (complete -C 'marksharc doctor ' | string match -r '^reload')) -eq 0
 @test "module offers its actions" (complete -C 'marksharc module ' | string replace -r '\t.*' '' | string join ' ') = "disable enable list"
+@test "ai offers its actions" (complete -C 'marksharc ai ' | string replace -r '\t.*' '' | string join ' ') = "profile render"
+@test "ai profile offers the profiles" (complete -C 'marksharc ai profile ' | string replace -r '\t.*' '' | string join ' ') = "cwf cwft generic"
+@test "ai profile offers the variants" (complete -C 'marksharc ai profile cwf ' | string replace -r '\t.*' '' | string join ' ') = "full lite"
+@test "ai render offers --check" (contains -- --check (complete -C 'marksharc ai render --' | string replace -r '\t.*' ''); and echo yes) = yes
 @test "hosts offers its actions" (complete -C 'marksharc hosts ' | string replace -r '\t.*' '' | string join ' ') = "add help list populate remove"
 @test "hosts populate --source offers choices" (complete -C 'marksharc hosts populate --source ' | string replace -r '\t.*' '' | string join ' ') = "all hc ssh"
 @test "sync timer offers on off status" (complete -C 'marksharc sync timer ' | string replace -r '\t.*' '' | string join ' ') = "off on status"

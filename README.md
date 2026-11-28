@@ -137,6 +137,7 @@ The [specification](specs/MARKSHARC-SPEC.md) is the normative contract.
 | `tests/` | Test suites, lint and fixtures |
 | `docs/` | User and developer documentation |
 | `specs/` | Specification and plan |
+| `ai/` | Instructions for AI coding agents; the root `AGENTS.md` and `CLAUDE.md` link to `ai/AGENTS.md` |
 
 ## License
 

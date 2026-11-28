@@ -92,7 +92,7 @@ behaviours are covered.
 | Inventory | Every listed spec file exists, every public module is listed, and coverage meets the 90% floor | `spec/repo/inventory_spec.sh` |
 | Documentation | Generated module reference matches the modules present, escapes table text and never expands references; relative links name existing files and headings | `spec/repo/docs_spec.sh` |
 | Startup benchmark | Advisory startup-time check measures batch and PTY interactive startup in a throwaway HOME with hyperfine or Python fallback | `spec/repo/bench_spec.sh` |
-| Repository | Agent configuration and cwf renders are ignored and untracked; the memory index is tracked | `spec/repo/hygiene_spec.sh` |
+| Repository | Agent configuration, `cwf` and `cwft` renders and the profile state file are ignored; only the root `AGENTS.md` and `CLAUDE.md` links to `ai/AGENTS.md` and the guide itself are tracked; `ai/AGENTS.md` is current; the memory index is tracked | `spec/repo/hygiene_spec.sh` |
 | Core | Session classes; silent batch/agent startup; marker override; PTY interactive | `spec/zsh/core_session_spec.sh` |
 | Core | Env/init phase ordering through generated ZDOTDIR; MARKSHARC_ENV inherit-skip; zprofile PATH re-assert | `spec/zsh/core_phases_spec.sh` |
 | Core | Module discovery, order, requires, options, fpath, idempotency, failure containment, guard cache | `spec/zsh/core_modules_spec.sh` |
@@ -101,6 +101,7 @@ behaviours are covered.
 | Core | Modern host facts (macOS and Linux `/etc/os-release` / `redhat-release`), exports, ZDOTDIR generation and read-only fallback, no repo writes, umask cache | `spec/zsh/core_env_spec.sh`, `spec/zsh/environment_spec.sh` |
 | Core | Agent/batch quiet on the full tree; gvm selection without forks | `spec/zsh/core_agent_spec.sh` |
 | Core | `marksharc` function: quiet and verbose reload in the current shell, delegation, absent in batch and agent; `bin/` on PATH in every class | `spec/zsh/core_cli_spec.sh` |
+| Agent instructions | `marksharc ai profile`: generic, `cwf` and `cwft` switches and variants with an empty `git status`, links hidden by skip-worktree and kept in commits, `.gitignore` restored, checks before any change, root files refused unless a manifest names them, rollback on a failed install and a truthful recovery path, interrupts and a busy index, corrupt state, unmanaged renders, `--help`; `marksharc ai render`: slot rendering, a first render without `ai/AGENTS.md`, errors and `--check` | `spec/zsh/ai_spec.sh` |
 | Startup | Mode matrix quiet/reload; greeting opt-in; offline pinned plugin and cached completion; cached init reuse; installer failure propagation | `spec/zsh/startup_spec.sh` |
 | Renderer | Golden conf-to-env rendering; shell-word/hostile tokenizer cases; all guards; overlay directives and tiers; completion artifacts, render ids, stale refresh and public module conversion | `spec/zsh/render_spec.sh` |
 | Declarative completions | Shared offline candidate helper (`core/cli/complete`), `.comp` parser and four-target renderer (`zsh`, Bash 4.4+, Fish, Carapace YAML), native command parity for `marksharc`, `launch-session`, `launch-repo`, and `cwf-new` | `spec/zsh/complete_helper_spec.sh`, `spec/zsh/render_completions_spec.sh`, `spec/zsh/marksharc_completions_spec.sh`, `spec/zsh/launch_completions_spec.sh`, `spec/contract/bash_static_completion_spec.sh`, `fish/completions_test.fish` |

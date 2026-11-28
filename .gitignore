@@ -38,10 +38,11 @@ Thumbs.db
 memory/local/
 #END cwf-ai
 
-# Render state and cwf renders stay out of the repository (spec 6.2).
+# Rendered agent configuration stays out of the repository (spec 6.2, 6.17).
 # Keep this block last: git applies the last matching rule, and cwf's
 # generated blocks above may re-include agent paths.
-# Note we now do put .cwf-settings.yaml in Git
+# The root AGENTS.md and CLAUDE.md are tracked links to ai/AGENTS.md, added
+# with "git add -f". They stay listed here so that a render is never added.
 AGENTS.md
 AGENTS.override.md
 CLAUDE.md
@@ -54,7 +55,9 @@ WARP.md
 .cursor/
 .omp/
 .vscode/
+.cwf*
+.marksharc-ai-profile
 docs/COMMON-WORKFLOW.md
 memory/local/
-# Exclude manifest and render state but not settings
-.cwf-ai-*
+# The generic guide is the one agent file the repository owns.
+!/ai/AGENTS.md

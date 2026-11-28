@@ -40,6 +40,7 @@ Read one page for the task in hand. Do not load `docs/` as a set, and do not rea
 | Version managers and mise | [docs/mise.md](../docs/mise.md) |
 | Write or run tests | [tests/README.md](../tests/README.md) |
 | Tools, checks and pull requests | [docs/DEVELOPING.md](../docs/DEVELOPING.md) |
+| Agent instructions and workflow profiles | [docs/DEVELOPING.md](../docs/DEVELOPING.md), then section 6.17 |
 | Why a rule exists | [docs/DESIGN-RULES.md](../docs/DESIGN-RULES.md) |
 
 ## 1. Purpose and ground rules
@@ -54,8 +55,10 @@ agents a complete and quiet environment.
 - Functional areas are modules. A module can contribute PATH entries, variables, aliases,
   functions, executables, completions and tool setup.
 - Portable code and personal configuration are separate. Nothing personal is in the framework.
-- No agent configuration is committed (`AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `.omp/`,
-  `.codex/`, `.cursor/`, `.vscode/`, `.cwf*`, `docs/COMMON-WORKFLOW.md`).
+- The repository carries one provider-neutral agent guide, `ai/AGENTS.md`, reached through the
+  root links `AGENTS.md` and `CLAUDE.md`. No rendered agent configuration is committed: no agent
+  directory (`.claude/`, `.agents/`, `.omp/`, `.codex/`, `.cursor/`, `.vscode/`), no `.cwf*`
+  file, no `docs/COMMON-WORKFLOW.md` and no rendered root file (6.17).
 
 ## 2. Original environment
 
@@ -117,14 +120,16 @@ tests/                   ShellSpec suites, fishtape units, lint, e2e scripts, su
 docs/                    user and developer documentation
 specs/                   this file, companion specs, the plan, per-unit plans, archive/
 memory/                  shared workflow memory index
+ai/                      agent guide, its template, the cwf extension and settings source (6.17)
+AGENTS.md, CLAUDE.md     links to ai/AGENTS.md
 ```
 
-`core/cli/` holds `bootstrap`, `complete`, `doctor`, `hosts`, `install`, `module`, `notify`,
+`core/cli/` holds `ai`, `bootstrap`, `complete`, `doctor`, `hosts`, `install`, `module`, `notify`,
 `push`, `reload`, `render`, `sync`, `uninstall`, `update` and `version`. `notify` and `complete`
 are internal workers, not user commands.
 
-`.gitignore` keeps agent configuration and `.cwf*` out of the repository, with that block last.
-`tests/spec/repo/hygiene_spec.sh` enforces it.
+`.gitignore` keeps rendered agent configuration and `.cwf*` out of the repository, with that block
+last. `tests/spec/repo/hygiene_spec.sh` enforces it, together with the tracked links in 6.17.
 
 ### 6.3 Overlay layout
 
@@ -426,6 +431,91 @@ interactive Bash with terminals on stdin and stdout and no agent marker; `BASH_E
 and no-terminal invocations stay env-only. `BASH_ENV` is exported only when `agent.bash_env` is
 on. The optional `line-editor-ble` module adds suggestions, highlighting and menu completion;
 Readline is the fallback. The complete contract is [BASH-SPEC.md](BASH-SPEC.md).
+
+### 6.17 Agent instructions and AI profiles
+
+The repository carries one provider-neutral agent guide, and a maintainer can swap it for a
+rendered `cwf` or `cwft` workflow profile without git seeing the swap.
+
+**Tracked files.**
+
+| Path | Role |
+| --- | --- |
+| `ai/AGENTS.md` | The generic guide. `marksharc ai render` generates it; it is never edited by hand. |
+| `ai/AGENTS.md.template` | The guide's skeleton. |
+| `ai/ext/` | The repository extension that `cwf` and `cwft` load: `module.yaml` and `slots/root_*.md`. The slots hold the repository's own guidance, shared by the generic guide and every rendered profile. |
+| `ai/cwf-settings.yaml` | The settings source for a rendered profile. |
+| `AGENTS.md`, `CLAUDE.md` | Symbolic links to `ai/AGENTS.md`. They stay listed in `.gitignore` and were added with `git add -f`. |
+
+Nothing a workflow tool renders is tracked. The last block of `.gitignore` ignores the rendered
+root files, the agent directories, `.cwf*` (which covers `cwft`), `.marksharc-ai-profile` and
+`docs/COMMON-WORKFLOW.md`, and re-includes `ai/AGENTS.md`. `tests/spec/repo/hygiene_spec.sh`
+checks the ignore rules, that the two root paths are tracked as links to `ai/AGENTS.md`, that no
+other agent configuration is tracked, and that `ai/AGENTS.md` is current.
+
+**Rendering the guide.** `marksharc ai render` writes `ai/AGENTS.md` from
+`ai/AGENTS.md.template`. A line that is exactly `<!-- slot: NAME -->` is replaced by the content
+of `ai/ext/slots/NAME.md` without its leading and trailing blank lines. Every other line is copied
+unchanged. A missing slot file is an error. So is a slot that contains `{{`, because the workflow
+tools read the same files as templates. `--check` writes nothing and exits 1 when `ai/AGENTS.md`
+is out of date.
+
+**Profiles.**
+
+```text
+marksharc ai profile                      print the active profile
+marksharc ai profile generic
+marksharc ai profile cwf  [<variant>]
+marksharc ai profile cwft [<variant>]
+```
+
+Both actions act on the git work tree that contains the current directory. A profile action
+needs `ai/AGENTS.md` there, and `render` needs `ai/AGENTS.md.template`. The checkout the command
+was installed from plays no part, so design rule 11 (section 10) holds.
+
+`generic` is the committed state: the two root links and no rendered file. `cwf` and `cwft`
+replace the links with that tool's render. A switch runs in three steps.
+
+1. **Check.** Before anything changes: the requested tool is on `PATH`, and so is the tool that
+   owns a render already present; the variant exists; and no root link path, settings file or
+   extension directory holds something the command did not create. A root link path may hold a
+   regular file only when the manifest of a render already present names it. A failed check
+   exits 1 and leaves the work tree as it was.
+2. **Return to generic.** Run `<tool> ai remove --force` for each `.<tool>-ai-manifest.json`
+   present, remove the settings and extension copies the command made, restore the links, and
+   clear their skip-worktree bit.
+3. **Render**, for `cwf` and `cwft` only. Set the skip-worktree bit on the tracked links and
+   remove them. Write `.<tool>-settings.yaml` from `ai/cwf-settings.yaml`, copy `ai/ext/` to
+   `.<tool>/ai/ext/`, record `<tool> <variant>` in `.marksharc-ai-profile`, and run
+   `<tool> ai install --force`. When the install fails, return to generic and exit 1. A tool
+   that fails before it writes its manifest can leave files that the command cannot attribute.
+   The command then names them, and `marksharc ai profile generic` completes the return once
+   they are removed.
+
+`.marksharc-ai-profile` marks the settings file and the extension copy as the command's own. A
+`.<tool>-settings.yaml` or `.<tool>/ai/ext/` found without it was written by hand, and the
+command refuses to replace or delete it.
+
+`marksharc ai profile` with no argument prints `generic`, the recorded `<tool> <variant>`, or
+`<tool> unmanaged` for a render that the command did not make.
+
+**Variants.** In `ai/cwf-settings.yaml`, a line that ends with the comment `# variant: NAME`
+belongs to that variant and is copied only when that variant is selected. Every other line is
+always copied. The default variant is `lite`. Naming a variant that the file does not declare is
+an error. A file that declares no variant is copied unchanged when no variant is named. This repository declares `lite` (the `phase-lite` workflow) and `full` (the `phase`
+workflow).
+
+**Invariant.** In a clean work tree, a switch between any two profiles leaves `git status` empty
+and gives `git add -A` and `git add -u` nothing to stage. The skip-worktree bit hides the
+replaced links, and everything else a profile writes is ignored. A workflow tool rewrites its own
+block in `.gitignore`, and the block differs between variants, so the command saves `.gitignore`
+before a switch and restores the same bytes afterwards; the last block already ignores everything
+a profile writes. The command compares
+`git status --porcelain` before and after a switch and warns about any difference. A commit made
+under any profile carries the links.
+
+`cwft` is assumed to behave as `cwf` under its own names: `.cwft-settings.yaml`,
+`.cwft/ai/ext/` and `.cwft-ai-manifest.json`.
 
 ## 7. Module catalog
 
