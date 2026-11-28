@@ -1,0 +1,27 @@
+# Local only: ignored by .gitignore (spec 6.2). See docs/DEVELOPING.md.
+repo_version: 2
+ai:
+  profile:
+    # For the phase-lite workflow
+    - preset/generic-lite
+    # For the phase "full" workflow
+    #- preset/generic
+    - cap/gha
+  values:
+    repo_display: marksharc
+    plan_docs:
+      - specs/LAUNCH-PLAN.md
+      - specs/*-PLAN*.md
+    authority_docs:
+      - specs/MARKSHARC-SPEC.md
+      - specs/LAUNCH-SPEC.md
+    verify: "tests/check (lint, zsh suite, repository suite); CI runs the same on macOS and Ubuntu"
+    test_stack: "ShellSpec 0.28.1 via tests/run-tests; tests/lint for zsh -n, shellcheck and fish --no-execute"
+    ports: "n/a (shell framework, no server)"
+    github_org: markfrommn
+    #homebrew_org: markfrommn
+    linear_workspace: https://linear.app/psols
+    linear_mcp: linear-server-psols
+    linear_team: DEV
+    linear_projects:
+      - "[MarkSharc](https://linear.app/psols/project/marksharc-3ff9057f0630)"
