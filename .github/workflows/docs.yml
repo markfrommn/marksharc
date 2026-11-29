@@ -1,8 +1,8 @@
 name: Docs
 
 # The main CI workflow skips Markdown-only changes. This one runs only the documentation
-# checks, so a docs-only pull request still verifies the generated module reference and the
-# relative links.
+# checks, so a docs-only pull request still verifies the generated module reference, the
+# relative links, and the agent configuration hygiene (ai/ is mostly Markdown).
 
 on:
   pull_request:
@@ -14,6 +14,10 @@ on:
       - "tests/support/gen-module-reference"
       - "tests/support/check-doc-links.py"
       - "tests/spec/repo/docs_spec.sh"
+      - "tests/spec/repo/hygiene_spec.sh"
+      - "ai/**"
+      - "core/cli/ai"
+      - ".gitignore"
       - ".github/workflows/docs.yml"
 
   push:
@@ -24,6 +28,10 @@ on:
       - "tests/support/gen-module-reference"
       - "tests/support/check-doc-links.py"
       - "tests/spec/repo/docs_spec.sh"
+      - "tests/spec/repo/hygiene_spec.sh"
+      - "ai/**"
+      - "core/cli/ai"
+      - ".gitignore"
       - ".github/workflows/docs.yml"
 
   workflow_dispatch:
@@ -59,3 +67,6 @@ jobs:
 
       - name: Module reference and relative links
         run: tests/run-tests --shell sh spec/repo/docs_spec.sh
+
+      - name: Agent configuration hygiene and a current ai/AGENTS.md
+        run: tests/run-tests --shell sh spec/repo/hygiene_spec.sh

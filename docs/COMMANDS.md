@@ -8,7 +8,8 @@ Conventions:
 - A usage error prints a message on stderr and exits with status 2.
 - Commands that take `-h` or `--help` print their usage and exit 0.
 - Nothing here writes to the framework checkout. Output goes to your overlay only where a
-  command says so, and otherwise to the cache and state directories.
+  command says so, and otherwise to the cache and state directories. The exception is
+  [`ai`](#ai), which changes the git repository you run it in.
 
 | Command | Purpose |
 | --- | --- |
@@ -24,6 +25,7 @@ Conventions:
 | [`bootstrap`](#bootstrap) | Install declared packages |
 | [`install`](#install) | Run one registered installer |
 | [`uninstall`](#uninstall) | Restore your dotfiles and remove the stubs |
+| [`ai`](#ai) | Switch a repository's agent instructions between the generic guide and a `cwf` profile |
 | [`version`](#version) | Print the version |
 
 The installer has its own options; see [Install](USERGUIDE.md#install) in the user guide.
@@ -251,6 +253,45 @@ problems are listed. A stub you edited by hand is saved, and the message says wh
 | `--yes`, `-y` | Answer the `--purge` confirmation. Required when there is no terminal. |
 
 Your overlay is never removed. A framework checkout you passed with `--home` is never removed.
+
+## ai
+
+```text
+marksharc ai profile
+marksharc ai profile generic
+marksharc ai profile cwf  [<variant>]
+marksharc ai profile cwft [<variant>]
+marksharc ai render [--check]
+```
+
+For maintainers of a repository that keeps its instructions for AI coding agents in `ai/`, as
+marksharc does. It works on the git repository that contains the current directory. `profile`
+needs `ai/AGENTS.md` there; `render` needs only `ai/AGENTS.md.template`.
+
+The committed state is the `generic` profile: the root `AGENTS.md` and `CLAUDE.md` are links to
+`ai/AGENTS.md`, a guide that any agent can read. The `cwf` and `cwft` profiles replace the two
+links with a render by that workflow tool, which must be installed.
+
+- `profile` alone prints the active profile: `generic`, the tool and variant, or
+  `<tool> unmanaged` for a render that the command did not make.
+- `profile cwf` copies `ai/cwf-settings.yaml` to `.cwf-settings.yaml` with the lines of the
+  chosen variant, copies `ai/ext/` to `.cwf/ai/ext/`, and runs `cwf ai install --force`.
+  `cwft` does the same under its own names. The variant is `lite` unless you name one;
+  marksharc declares `lite` and `full`. Naming the active tool again renders it afresh.
+- `profile generic` runs `cwf ai remove --force`, deletes the copies and restores the links.
+
+Every check runs before the first change: the tools are on PATH, the variant exists, and
+nothing in the way was written by hand. A failed check changes nothing and exits 1. If the
+install fails, the repository goes back to `generic`; if the tool left files that it does not
+list, the message names them, and `profile generic` finishes once you remove them. An
+interrupted switch puts `.gitignore` back and exits 130. `git status` stays as it was: git's
+skip-worktree bit hides the replaced links, everything a profile writes is ignored, and
+`.gitignore` is put back byte for byte. A commit made under any profile keeps the links.
+
+`render` writes `ai/AGENTS.md`, creating it if needed, from `ai/AGENTS.md.template`,
+replacing each `<!-- slot: NAME -->` line with `ai/ext/slots/NAME.md`. `--check` writes nothing
+and exits 1 when the file is out of date or missing. [Developing marksharc](DEVELOPING.md#agent-instructions-and-workflow-profiles)
+explains the files.
 
 ## version
 

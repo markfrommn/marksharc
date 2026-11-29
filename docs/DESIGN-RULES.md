@@ -126,6 +126,10 @@ makes every update a clean fast-forward. If you want
 to write a file, it belongs under `~/.cache/marksharc/<host>/` when it can be rebuilt, and under
 `~/.local/state/marksharc/` when it cannot.
 
+One developer command writes into a repository by design: `marksharc ai` changes the git work
+tree of the current directory, wherever the command itself is installed (spec 6.17). Startup and
+the other commands never call it.
+
 ## 12. Generated commands are shims on PATH
 
 So every shell and every agent can run them.

@@ -1,0 +1,8 @@
+# Repository extension for cwf and cwft (spec 6.17). "marksharc ai profile cwf|cwft" copies this
+# directory to .cwf/ai/ext/ or .cwft/ai/ext/. The root slots also fill ai/AGENTS.md.
+id: ext/marksharc
+layer: repository-extension
+title: marksharc repository guidance
+visibility: internal
+contributes:
+  slots: [root_overview, root_authority_notes, root_rules, root_codebase, root_toolchain]

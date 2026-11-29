@@ -71,7 +71,7 @@ EOF
       # Rendered marksharc command hierarchy, flags, choices, and dynamic candidates
       COMP_WORDS=(marksharc "") COMP_CWORD=1
       _ms_complete_marksharc marksharc ""
-      [[ ${#COMPREPLY[@]} == 13 && " ${COMPREPLY[*]} " == *" reload "* && " ${COMPREPLY[*]} " == *" install "* ]] || exit 10
+      [[ ${#COMPREPLY[@]} == 14 && " ${COMPREPLY[*]} " == *" reload "* && " ${COMPREPLY[*]} " == *" install "* && " ${COMPREPLY[*]} " == *" ai "* ]] || exit 10
       COMP_WORDS=(marksharc --v) COMP_CWORD=1
       _ms_complete_marksharc marksharc --v
       [[ ${#COMPREPLY[@]} == 1 && ${COMPREPLY[0]} == --version ]] || exit 11
@@ -99,6 +99,12 @@ EOF
       COMP_WORDS=(marksharc push bu) COMP_CWORD=2
       _ms_complete_marksharc marksharc bu push
       [[ ${#COMPREPLY[@]} == 1 && ${COMPREPLY[0]} == builder ]] || exit 19
+      COMP_WORDS=(marksharc ai profile "") COMP_CWORD=3
+      _ms_complete_marksharc marksharc "" profile
+      [[ "${COMPREPLY[*]}" == "generic cwf cwft" ]] || exit 20
+      COMP_WORDS=(marksharc ai profile cwf "") COMP_CWORD=4
+      _ms_complete_marksharc marksharc "" cwf
+      [[ "${COMPREPLY[*]}" == "lite full" ]] || exit 21
     '
   }
   It 'preserves literal paths, repository names, worktree names, branch names, and completes the marksharc hierarchy'

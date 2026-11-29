@@ -76,6 +76,15 @@ arg module/enable 1 ms:modules "Module name"
 subcommand module/disable "Disable a module"
 arg module/disable 1 ms:modules "Module name"
 
+subcommand ai "Manage this repository's agent instructions"
+
+subcommand ai/profile "Print or switch the agent instruction profile"
+arg ai/profile 1 choices:generic,cwf,cwft "Profile"
+arg ai/profile 2 choices:lite,full "Variant"
+
+subcommand ai/render "Regenerate ai/AGENTS.md"
+flag ai/render --check "Only check that ai/AGENTS.md is current"
+
 subcommand uninstall "Restore dotfiles and remove the stubs"
 flag uninstall --purge "Also delete cache and state"
 flag uninstall -y,--yes "Answer yes to the purge prompt"
