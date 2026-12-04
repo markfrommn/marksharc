@@ -243,8 +243,9 @@ marksharc bootstrap
 ```
 
 On macOS, and on Linux with Homebrew, this runs `brew bundle` over the packages that enabled
-modules declare. On Linux it also prints each `apt` or `dnf` command and asks before using
-`sudo`. Homebrew itself must already be installed.
+modules declare. On Linux without Homebrew, the Homebrew step is skipped; `apt` or `dnf`
+commands are printed and run after confirmation before using `sudo`. On macOS, Homebrew itself
+must already be installed.
 
 The modules declare the tools they draw with: starship, fzf, fd, eza, bat, procs, vivid,
 git-delta, carapace and mise. Other tools that modules wrap, such as atuin, zoxide, direnv and

@@ -125,6 +125,36 @@ Describe 'bootstrap, update and installers'
     The status should be success
   End
 
+  linux_no_brew_case() {
+    [[ $OSTYPE == linux* ]] || return 0
+    day2_fixture
+    rm -f -- "$TEST_ROOT/bin/brew"
+    ms_mod sample module.conf $'package brew eza\npackage apt alpha'
+    stub_command apt 'exit 0'
+    stub_command sudo 'printf "%s\n" "$*" > "$TEST_ROOT/sudo"'
+    print -r -- y | env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" bootstrap > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || return 1
+    [[ $(<"$TEST_ROOT/out") == *'bootstrap: skipping unavailable manager: brew'* ]] || return 2
+    [[ $(<"$TEST_ROOT/sudo") == 'apt install alpha' ]]
+  }
+  It 'skips brew on Linux when Homebrew is absent and continues to apt'
+    When run linux_no_brew_case
+    The status should be success
+  End
+
+  darwin_no_brew_case() {
+    [[ $OSTYPE == darwin* ]] || return 0
+    day2_fixture
+    rm -f -- "$TEST_ROOT/bin/brew"
+    ms_mod sample module.conf 'package brew eza'
+    local rc=0
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" bootstrap > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || rc=$?
+    [[ $rc != 0 && $(<"$TEST_ROOT/err") == *'bootstrap: brew not found'* ]]
+  }
+  It 'fails on macOS when brew packages are declared and Homebrew is absent'
+    When run darwin_no_brew_case
+    The status should be success
+  End
+
   public_installers_case() {
     ms_fixture_full
     cp -R "$MARKSHARC_ROOT/bin" "$MS_HOME/bin"

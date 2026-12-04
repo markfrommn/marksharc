@@ -213,7 +213,8 @@ Installs the packages declared by `package` lines in enabled modules and your ov
 package lists in your overlay's `packages/` directory.
 
 - **Homebrew** packages and casks are written to a temporary Brewfile and installed with
-  `brew bundle`. Homebrew must already be installed. Casks apply on macOS only.
+  `brew bundle`. On macOS, Homebrew must already be installed; on Linux, Homebrew is skipped
+  when not installed. Casks apply on macOS only.
 - **apt** and **dnf** packages, on Linux, are printed as one `sudo <manager> install …` command
   each. Bootstrap asks before running it. A manager that is not installed is skipped.
 
