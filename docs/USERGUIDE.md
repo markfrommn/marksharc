@@ -245,7 +245,7 @@ marksharc bootstrap
 On macOS, and on Linux with Homebrew, this runs `brew bundle` over the packages that enabled
 modules declare. On Linux without Homebrew, the Homebrew step is skipped; `apt` or `dnf`
 commands are printed and run after confirmation before using `sudo`. On macOS, Homebrew itself
-must already be installed.
+must already be installed (or install it first with `marksharc install homebrew`).
 
 The modules declare the tools they draw with: starship, fzf, fd, eza, bat, procs, vivid,
 git-delta, carapace and mise. Other tools that modules wrap, such as atuin, zoxide, direnv and
@@ -257,11 +257,13 @@ Add your own packages as files in the overlay's `packages/` directory; see
 Some tools need more than a package. Those have explicit installers:
 
 ```sh
+marksharc install --help          # list options and available installers
+marksharc install homebrew
 marksharc install nvm
 ```
 
-The available names are listed per module in the [module reference](MODULES.md), under
-"Installers".
+The available names are listed by `marksharc install --help` (and `--list`), and per module in
+the [module reference](MODULES.md), under "Installers".
 
 ## Keeping hosts in sync
 

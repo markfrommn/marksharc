@@ -62,6 +62,8 @@ flag update --system "Also run native OS package updates"
 flag update -h,--help "Show update help"
 
 subcommand install "Run a registered installer"
+flag install --list "List available installers"
+flag install -h,--help "Show install help"
 arg install 1 ms:installers "Installer name"
 
 subcommand doctor "Report installation health"

@@ -24,7 +24,7 @@ Commands:
   bootstrap                     install declared packages after confirmation
   update [--list|--dry-run] [--only <label>] [--system] [-y]
                                 sync, refresh pins, and run module updates
-  install <name>                run an explicitly registered installer
+  install [--list] <name>       run an explicitly registered installer
   doctor                        report installation and repository health
   module list                   list modules with their status
   module enable <name>          enable a module in the overlay's config.conf

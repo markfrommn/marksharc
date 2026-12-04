@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+emulate -L zsh
+tempfile=$(mktemp) || exit 1
+trap 'rm -f -- "$tempfile"' EXIT
+curl --fail --silent --show-error --location https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh -o "$tempfile" || exit $?
+bash "$tempfile" || exit $?
+print -r -- 'marksharc: Homebrew is wired into PATH by the brew module; skip any profile-edit steps above and open a new shell (or run: exec zsh -l)'

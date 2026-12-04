@@ -1,10 +1,109 @@
 #!/usr/bin/env zsh
 emulate -L zsh
-(( $# == 1 )) || { print -ru2 -- 'Usage: marksharc install <name>'; exit 2; }
-wanted=$1
+
+usage_error() {
+    print -ru2 -- 'Usage: marksharc install [--list] <name>'
+    print -ru2 -- '       marksharc install --help'
+    exit 2
+}
+
+typeset mode=run wanted=
+integer end_opts=0
+while (( $# )); do
+    if (( ! end_opts )); then
+        case $1 in
+            --list)
+                mode=list
+                shift
+                continue ;;
+            -h|--help)
+                mode=help
+                shift
+                continue ;;
+            --)
+                end_opts=1
+                shift
+                continue ;;
+            -*)
+                print -ru2 -- "install: unknown option: $1"
+                exit 2 ;;
+        esac
+    fi
+    if [[ -n $wanted ]]; then
+        usage_error
+    fi
+    wanted=$1
+    shift
+done
+
+if [[ $mode == list && -n $wanted ]]; then
+    print -ru2 -- 'Usage: marksharc install --list'
+    exit 2
+fi
+if [[ $mode == run && -z $wanted ]]; then
+    usage_error
+fi
+
 source "$MARKSHARC_HOME/core/cli/day2-lib.zsh"
-typeset script= found=0
 _day2_allow_missing=1
+
+if [[ $mode == help ]]; then
+    typeset -A sources=()
+    _day2_directive() {
+        [[ $1 == installer && $# == 3 && -n $2 ]] || return 0
+        if [[ -z ${sources[$2]-} ]]; then
+            if [[ $_day2_dir == "$config" ]]; then
+                sources[$2]=overlay
+            else
+                sources[$2]=$name
+            fi
+        fi
+        return 0
+    }
+    _day2_collect 2>/dev/null || true
+    cat <<'EOF'
+Usage: marksharc install <name>
+       marksharc install --list
+
+Run a registered installer from an enabled module or your overlay.
+
+Options:
+  --list          list available installer names
+  -h, --help      print this help and available installers
+
+Available installers:
+EOF
+    if (( ${#sources} )); then
+        integer width=0
+        typeset iname
+        for iname in "${(ko)sources[@]}"; do
+            (( ${#iname} > width )) && width=${#iname}
+        done
+        for iname in "${(ko)sources[@]}"; do
+            printf '  %-*s  (%s)\n' "$width" "$iname" "${sources[$iname]}"
+        done
+    else
+        print -r -- '  (none)'
+    fi
+    exit 0
+fi
+
+if [[ $mode == list ]]; then
+    typeset -A seen=()
+    _day2_directive() {
+        [[ $1 == installer ]] || return 0
+        (( $# == 3 )) && [[ -n $2 && -z ${seen[$2]-} ]] || { print -ru2 -- "install: invalid or duplicate installer: ${2-}"; return 1; }
+        seen[$2]=1
+        return 0
+    }
+    _day2_collect || exit 1
+    if (( ${#seen} )); then
+        print -r -l -- "${(ko)seen[@]}"
+    fi
+    exit 0
+fi
+
+typeset script= found=0
 _day2_directive() {
     [[ $1 == installer && ${2-} == $wanted ]] || return 0
     (( $# == 3 && ! found )) || { print -ru2 -- "install: invalid or duplicate installer: $wanted"; return 1; }
