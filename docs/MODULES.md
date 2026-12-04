@@ -96,6 +96,7 @@ Homebrew: PATH directories (env) and cached shellenv (init)
 - **Order:** 10
 - **Native code:** zsh, bash, fish
 - **Shell functions:** `setup-homebrew` (zsh, bash, fish)
+- **Installers:** `homebrew`
 - **Update steps:** `brew-update` (`brew update`), `brew-upgrade` (`brew upgrade`)
 
 | Option | Default | Meaning |

@@ -213,7 +213,9 @@ Installs the packages declared by `package` lines in enabled modules and your ov
 package lists in your overlay's `packages/` directory.
 
 - **Homebrew** packages and casks are written to a temporary Brewfile and installed with
-  `brew bundle`. Homebrew must already be installed. Casks apply on macOS only.
+  `brew bundle`. On macOS, Homebrew must already be installed; on Linux, Homebrew is skipped
+  when not installed. Run `marksharc install homebrew` to install Homebrew itself. Casks apply
+  on macOS only.
 - **apt** and **dnf** packages, on Linux, are printed as one `sudo <manager> install …` command
   each. Bootstrap asks before running it. A manager that is not installed is skipped.
 
@@ -224,12 +226,18 @@ declaration is an error, so arbitrary Ruby and package-manager flags are rejecte
 
 ```text
 marksharc install <name>
+marksharc install --list
 ```
 
 Runs one installer script that a module or your overlay registered with an `installer` line.
-Installers cover tools that need more than a package, such as `nvm`, `gvm`, `pyenv`, `mise`,
-`krew`, `ble.sh` and `wezterm-terminfo`. An unknown name is an error. The
+Installers cover tools that need more than a package, such as `homebrew`, `nvm`, `gvm`, `pyenv`,
+`mise`, `krew`, `ble.sh` and `wezterm-terminfo`. An unknown name is an error. The
 [module reference](MODULES.md) lists each module's installers.
+
+| Option | Effect |
+| --- | --- |
+| `--list` | Print the available installer names and exit. |
+| `-h`, `--help` | Print usage, options and the available installers, then exit. |
 
 Nothing is ever installed at shell startup; this command and `bootstrap` are the only ways.
 

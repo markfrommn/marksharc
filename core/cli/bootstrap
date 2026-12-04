@@ -44,11 +44,19 @@ if [[ $MARKSHARC_OS == linux ]]; then
     done
 fi
 if (( $#brew_lines )); then
-    if (( ! $+commands[brew] )); then print -ru2 -- 'bootstrap: brew not found'; exit 1; fi
-    file=$(mktemp "${TMPDIR:-/tmp}/marksharc-brew.XXXXXXXX") || exit 1
-    trap 'rm -f -- "$file"' EXIT
-    print -r -l -- "${brew_lines[@]}" > "$file"
-    brew bundle --file "$file" || exit $?
+    if (( ! $+commands[brew] )); then
+        if [[ $MARKSHARC_OS == linux ]]; then
+            print -r -- 'bootstrap: skipping unavailable manager: brew'
+        else
+            print -ru2 -- 'bootstrap: brew not found'
+            exit 1
+        fi
+    else
+        file=$(mktemp "${TMPDIR:-/tmp}/marksharc-brew.XXXXXXXX") || exit 1
+        trap 'rm -f -- "$file"' EXIT
+        print -r -l -- "${brew_lines[@]}" > "$file"
+        brew bundle --file "$file" || exit $?
+    fi
 fi
 if [[ $MARKSHARC_OS == linux ]]; then
     for manager in apt dnf; do

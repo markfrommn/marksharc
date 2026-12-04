@@ -125,13 +125,43 @@ Describe 'bootstrap, update and installers'
     The status should be success
   End
 
+  linux_no_brew_case() {
+    [[ $OSTYPE == linux* ]] || return 0
+    day2_fixture
+    rm -f -- "$TEST_ROOT/bin/brew"
+    ms_mod sample module.conf $'package brew eza\npackage apt alpha'
+    stub_command apt 'exit 0'
+    stub_command sudo 'printf "%s\n" "$*" > "$TEST_ROOT/sudo"'
+    print -r -- y | env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" bootstrap > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || return 1
+    [[ $(<"$TEST_ROOT/out") == *'bootstrap: skipping unavailable manager: brew'* ]] || return 2
+    [[ $(<"$TEST_ROOT/sudo") == 'apt install alpha' ]]
+  }
+  It 'skips brew on Linux when Homebrew is absent and continues to apt'
+    When run linux_no_brew_case
+    The status should be success
+  End
+
+  darwin_no_brew_case() {
+    [[ $OSTYPE == darwin* ]] || return 0
+    day2_fixture
+    rm -f -- "$TEST_ROOT/bin/brew"
+    ms_mod sample module.conf 'package brew eza'
+    local rc=0
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" bootstrap > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || rc=$?
+    [[ $rc != 0 && $(<"$TEST_ROOT/err") == *'bootstrap: brew not found'* ]]
+  }
+  It 'fails on macOS when brew packages are declared and Homebrew is absent'
+    When run darwin_no_brew_case
+    The status should be success
+  End
+
   public_installers_case() {
     ms_fixture_full
     cp -R "$MARKSHARC_ROOT/bin" "$MS_HOME/bin"
     stub_command curl 'exit 42'
     ms_env
     local name result
-    for name in krew gvm wezterm-terminfo pyenv nvm mise; do
+    for name in homebrew krew gvm wezterm-terminfo pyenv nvm mise; do
       env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install "$name" > "$TEST_ROOT/out" 2> "$TEST_ROOT/err"
       result=$?
       [[ $result == 42 ]] || return 1
@@ -197,6 +227,50 @@ Describe 'bootstrap, update and installers'
   }
   It 'runs the mise installer from mise.run with profile edits disabled and cleans its download'
     When run mise_installer_case
+    The status should be success
+  End
+
+  homebrew_installer_case() {
+    ms_fixture_full
+    cp -R "$MARKSHARC_ROOT/bin" "$MS_HOME/bin"
+    print -r -- $'#!/bin/bash\nprintf "homebrew-ran|%s" "$0" > "$TEST_ROOT/installer-env"' > "$TEST_ROOT/payload"
+    stub_command curl 'printf "%s\n" "$@" > "$TEST_ROOT/curl-args"; while [ "$1" != -o ]; do shift; done; cp "$TEST_ROOT/payload" "$2"; printf "%s" "$2" > "$TEST_ROOT/temp-path"'
+    ms_env
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install homebrew > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || { cat "$TEST_ROOT/err"; return 1; }
+    [[ $(<"$TEST_ROOT/curl-args") == *https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh* ]] || return 2
+    [[ $(<"$TEST_ROOT/installer-env") == homebrew-ran\|* ]] || return 3
+    [[ ! -e $(<"$TEST_ROOT/temp-path") ]] || return 4
+    [[ $(<"$TEST_ROOT/out") == *'brew module'* ]]
+  }
+  It 'downloads and runs the official Homebrew installer and cleans its download'
+    When run homebrew_installer_case
+    The status should be success
+  End
+
+  install_help_and_list_case() {
+    ms_fixture_full
+    cp -R "$MARKSHARC_ROOT/bin" "$MS_HOME/bin"
+    mkdir -p "$XDG_CONFIG_HOME/marksharc"
+    print -r -- 'installer custom-tool ./install-custom' > "$XDG_CONFIG_HOME/marksharc/config.conf"
+    ms_env
+    local rc=0
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install --help > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || return 1
+    local help_out=$(<"$TEST_ROOT/out")
+    [[ $help_out == *'Usage: marksharc install'* && $help_out == *'--list'* && $help_out == *'-h, --help'* ]] || return 2
+    [[ $help_out == *'Available installers:'* && $help_out == *'homebrew'* && $help_out == *'(brew)'* && $help_out == *'custom-tool'* && $help_out == *'(overlay)'* ]] || return 3
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install -h > "$TEST_ROOT/out-h" 2> "$TEST_ROOT/err" || return 4
+    cmp -s "$TEST_ROOT/out" "$TEST_ROOT/out-h" || return 5
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install --list > "$TEST_ROOT/list" 2> "$TEST_ROOT/err" || return 6
+    local list_out=$(<"$TEST_ROOT/list")
+    [[ $list_out == *homebrew* && $list_out == *custom-tool* && $list_out == *mise* ]] || return 7
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install --bogus > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || rc=$?
+    [[ $rc == 2 && $(<"$TEST_ROOT/err") == *'unknown option: --bogus'* ]] || return 8
+    rc=0
+    env -i "${MS_ENV[@]}" "$MS_HOME/bin/marksharc" install --list homebrew > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || rc=$?
+    [[ $rc == 2 ]]
+  }
+  It 'prints options and available installers for --help, lists names for --list, and rejects unknown options'
+    When run install_help_and_list_case
     The status should be success
   End
 
