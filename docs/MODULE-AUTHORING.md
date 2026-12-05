@@ -243,6 +243,11 @@ clones that already exist; the installer and `marksharc update` fetch them.
 must be unique. Arguments are data. A command that starts with `./` resolves from the module
 directory.
 
+**Doctor checks.** `doctor <label> <command> [args…]` adds a read-only check to `marksharc doctor`.
+The label must be unique, arguments are data, and a leading `./` resolves from the module directory.
+A check runs with `MARKSHARC_DOCTOR=1`; non-zero exit counts each printed line (at least 1) as an
+issue, while exit 0 prints any lines as informational notes.
+
 **Installers.** `installer <name> <script>` registers an executable for
 `marksharc install <name>`. Use one when a tool needs more than a package. Never install
 anything from `env` or `init` files.

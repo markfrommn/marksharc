@@ -450,5 +450,79 @@ else
     print -r -- 'doctor: interactive startup timing unavailable (zsh modules missing)'
     (( ++issues ))
 fi
+_doctor_run_registered() {
+    local name conf line dir label cmd out fline
+    local -a step_args=() step_lengths=() step=()
+    local -A seen_labels=()
+    integer offset=0 length rc count
+
+    if [[ -z ${MARKSHARC_OS-} ]]; then
+        case $OSTYPE in darwin*) MARKSHARC_OS=darwin ;; linux*) MARKSHARC_OS=linux ;; *) MARKSHARC_OS=${OSTYPE%%[0-9.-]*} ;; esac
+    fi
+    MARKSHARC_HOST=${MARKSHARC_HOST:-${HOST%%.*}}
+    _ms_modules_plan init
+
+    _doctor_collect_file() {
+        local cfile=$1 cdir=$2
+        [[ -r $cfile ]] || return 0
+        while IFS= read -r line || [[ -n $line ]]; do
+            _ms_words "$line" || continue
+            [[ ${reply[1]} == doctor ]] || continue
+            if (( $#reply < 3 )) || [[ -z ${reply[2]} ]]; then
+                print -r -- "doctor: invalid doctor directive in $cfile"
+                (( ++issues ))
+                continue
+            fi
+            label=${reply[2]}
+            if [[ -n ${seen_labels[$label]-} ]]; then
+                print -r -- "doctor: duplicate doctor label: $label"
+                (( ++issues ))
+                continue
+            fi
+            seen_labels[$label]=1
+            cmd=${reply[3]}
+            [[ $cmd == ./* ]] && cmd=$cdir/${cmd#./}
+            step_lengths+=( $(( $#reply - 1 )) )
+            step_args+=( "$label" "$cmd" "${(@)reply[4,-1]}" )
+        done < "$cfile"
+    }
+
+    for name in "${_ms_plan[@]}"; do
+        _doctor_collect_file "${_ms_mod_dir[$name]}/module.conf" "${_ms_mod_dir[$name]}"
+    done
+    _doctor_collect_file "$config/config.conf" "$config"
+    _doctor_collect_file "$config/hosts/$MARKSHARC_HOST.conf" "$config"
+
+    for length in "${step_lengths[@]}"; do
+        label=${step_args[offset+1]}
+        step=( "${(@)step_args[offset+2,offset+length]}" )
+        (( offset += length ))
+        whence -p -- "${step[1]}" >/dev/null 2>&1 || continue
+        out=$(MARKSHARC_DOCTOR=1 "${step[@]}" 2>&1)
+        rc=$?
+        count=0
+        if [[ -n $out ]]; then
+            while IFS= read -r fline; do
+                [[ -n $fline ]] || continue
+                if [[ $fline == "doctor: $label: "* ]]; then
+                    print -r -- "$fline"
+                else
+                    print -r -- "doctor: $label: $fline"
+                fi
+                (( ++count ))
+            done <<< "$out"
+        fi
+        if (( rc != 0 )); then
+            if (( count == 0 )); then
+                print -r -- "doctor: $label: check failed (exit $rc)"
+                (( ++issues ))
+            else
+                (( issues += count ))
+            fi
+        fi
+    done
+}
+
+_doctor_run_registered
 print -r -- "doctor: $issues issue(s)"
 exit 0

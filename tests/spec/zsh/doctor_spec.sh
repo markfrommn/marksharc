@@ -611,4 +611,47 @@ source "$MARKSHARC_HOME/core/zsh/zshrc.zsh"' > "$HOME/.zshrc"
     When run coexist_doctor_case
     The status should be success
   End
+
+  registered_doctor_checks_case() {
+    ms_fixture
+    cp -R "$MARKSHARC_ROOT/bin" "$MS_HOME/bin"
+    bare_zdot_fixture "$TEST_ROOT/bare-zdot" || return 1
+    mkdir -p "$XDG_CONFIG_HOME/marksharc/modules/mycheck/bin" "$XDG_CONFIG_HOME/marksharc/hosts"
+    cat > "$XDG_CONFIG_HOME/marksharc/modules/mycheck/module.conf" <<'EOF'
+describe "custom doctor check"
+doctor modcheck ./bin/check-mod --flag
+EOF
+    cat > "$XDG_CONFIG_HOME/marksharc/modules/mycheck/bin/check-mod" <<'EOF'
+#!/bin/sh
+printf 'env=%s arg=%s\n' "${MARKSHARC_DOCTOR:-0}" "$1"
+printf 'second finding\n'
+exit 1
+EOF
+    chmod +x "$XDG_CONFIG_HOME/marksharc/modules/mycheck/bin/check-mod"
+    cat > "$XDG_CONFIG_HOME/marksharc/check-ok.sh" <<'EOF'
+#!/bin/sh
+printf 'all green\n'
+exit 0
+EOF
+    chmod +x "$XDG_CONFIG_HOME/marksharc/check-ok.sh"
+    cat > "$XDG_CONFIG_HOME/marksharc/config.conf" <<'EOF'
+doctor ovinfo ./check-ok.sh
+doctor missing-cmd definitely-no-such-command-xyz
+EOF
+    cat > "$XDG_CONFIG_HOME/marksharc/hosts/testhost.conf" <<'EOF'
+doctor modcheck ./check-ok.sh
+EOF
+    ms_env
+    env -i "${MS_ENV[@]}" ZDOTDIR="$TEST_ROOT/bare-zdot" MARKSHARC_HOST=testhost "$MS_HOME/bin/marksharc" doctor > "$TEST_ROOT/out" 2> "$TEST_ROOT/err" || return 1
+    local out=$(<"$TEST_ROOT/out")
+    [[ $out == *'doctor: modcheck: env=1 arg=--flag'* &&
+       $out == *'doctor: modcheck: second finding'* &&
+       $out == *'doctor: ovinfo: all green'* &&
+       $out == *'doctor: duplicate doctor label: modcheck'* &&
+       $out != *'missing-cmd'* ]] || { print -r -- "$out"; return 2; }
+  }
+  It 'runs registered module and overlay doctor directives and catches duplicates'
+    When run registered_doctor_checks_case
+    The status should be success
+  End
 End

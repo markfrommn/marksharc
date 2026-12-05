@@ -107,6 +107,7 @@ A read-only report. Each finding is one line starting `doctor:`; the last line i
 | mise | `mise.tools` set without `mise` installed; a conflicting `~/.python-version` |
 | Bash | The Bash version and whether it is environment-only; the active line editor, completion and history backends |
 | Startup time | An interactive startup slower than `doctor.startup_ms`; one that blocks on a prompt (the prompt is quoted) or exceeds `doctor.startup_timeout_ms` |
+| Registered checks | Read-only checks declared with `doctor <label> <command…>` in enabled modules or the overlay (exit 0 prints informational lines; non-zero counts each emitted line as an issue) |
 
 A module that is enabled by default and skips itself for a missing command is not a finding.
 
