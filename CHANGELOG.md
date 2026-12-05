@@ -10,6 +10,8 @@ The 0.<PR>.0 versions below are historical backfills, not a versioning rule for 
 
 ## [Unreleased]
 
+Added the `doctor <label> <command…>` directive so modules and overlays can register read-only diagnostic checks run by `marksharc doctor`. (PSOLS-46)
+
 Added `marksharc ai profile` to swap the repository's generic agent guide for a rendered `cwf` or `cwft` workflow profile and back without `git status` seeing the switch, and `marksharc ai render` to build that guide from the same slots the workflow tools read. (DEV-64)
 
 Rewrote the documentation for outside adopters: a quickstart README, a user guide, command and configuration references, a module reference generated from each `module.conf`, shell notes, and architecture, module-authoring and design-rule guides, with CI checks that the module reference is current and relative links resolve. The specification is now a compact current-state contract; the original design is in `specs/archive/`. (DEV-47)

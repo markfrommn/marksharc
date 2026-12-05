@@ -72,9 +72,10 @@ A line the parser cannot read, such as one with an unclosed quote, is skipped.
 | `alias <name> <value> [when …]` | Define an alias in interactive shells. |
 | `package <manager> <name>` | Declare a package for `marksharc bootstrap`. Managers: `brew`, `cask`, `apt`, `dnf`. |
 | `update <label> <command> [args…]` | Add a step to `marksharc update`. |
+| `doctor <label> <command> [args…]` | Add a read-only check to `marksharc doctor`. |
 | `installer <name> <script>` | Register a script for `marksharc install <name>`. |
 
-`update` arguments are data, not shell code. An `update` command that starts with `./`, and a
+`update` and `doctor` arguments are data, not shell code. An `update` or `doctor` command that starts with `./`, and a
 relative `installer` path, resolve from the overlay directory.
 
 ### In a module's `module.conf`

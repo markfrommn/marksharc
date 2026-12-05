@@ -214,6 +214,7 @@ protocol. Lines are split with shell word rules. `#` starts a comment. A value m
 | `completion-bash <cmd> <generator…> [when …]` | module | Generate a Bash completion file on explicit renders. |
 | `package <manager> <name>` | module, overlay | Declare a package for `bootstrap`. Managers: `brew`, `cask`, `apt`, `dnf`. |
 | `update <label> <command…>` | module, overlay | Register an argv step for `marksharc update`. |
+| `doctor <label> <command…>` | module, overlay | Register a read-only diagnostic check for `marksharc doctor`. |
 | `installer <name> <script>` | module, overlay | Register an executable for `marksharc install`. |
 | `module <name> [off]` | overlay | Enable or disable a module. |
 | `set <module>.<key> <value>` | overlay | Set an option or a core setting. |
@@ -221,7 +222,7 @@ protocol. Lines are split with shell word rules. `#` starts a comment. A value m
 | `plugin <name> <git-url> <sha> [shell <s>] [kind source\|fpath]` | `zsh.plugins`, `fish.plugins` | Pin a third-party plugin (6.8). |
 | `host <name> [<ssh-target>]` | `hosts.conf` | One host for push and launch. |
 
-Relative `update` commands beginning `./` and relative `installer` paths resolve from the
+Relative `update` and `doctor` commands beginning `./` and relative `installer` paths resolve from the
 declaring module directory or the overlay root.
 
 Guards: `when command <c>`, `when dir <d>`, `when file <f>`, `when os <o>`, `when host <h>`.
