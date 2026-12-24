@@ -1,6 +1,6 @@
 # MarkSharc Declarative Completion Plan
 
-> **For agentic workers:** this plan covers three implementation pull requests, one per Linear issue, following design PR [DEV-84](https://linear.app/psols/issue/DEV-84). Before starting an entry, write its task-level plan to `specs/DEV-<id>-PLAN.md`, then implement task by task with a spec for every behaviour change and keep `tests/check` green.
+> **For agentic workers:** this plan covers three implementation pull requests, one per Linear issue, following design PR [DEV-84](https://linear.app/psols/issue/DEV-84). All three are merged and Done; this page is the delivery record. The task-level plans are [DEV-85](archive/DEV-85-PLAN.md), [DEV-86](archive/DEV-86-PLAN.md), [DEV-87](archive/DEV-87-PLAN.md).
 
 **Goal:** Deliver consistent, offline-safe interactive completions for `marksharc`, `launch-session`, `launch-repo`, and `cwf-new` across native zsh, Bash 4.4+, Fish, and Carapace from one declarative `.comp` specification rendered by `marksharc render`.
 
@@ -8,7 +8,7 @@
 
 **Program plan:** [MARKSHARC-PLAN.md](MARKSHARC-PLAN.md) lists this work as L8 ([DEV-84](https://linear.app/psols/issue/DEV-84) design, [DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87) implementation). Its global constraints apply to every entry here.
 
-**Tracking:** Linear project MarkSharc, milestone `5. Advanced/Forward`.
+**Tracking:** Linear project MarkSharc, milestone `5. Advanced/Forward`. Status on 2026-12-24: [DEV-84](https://linear.app/psols/issue/DEV-84) ([PR #36](https://github.com/markfrommn/marksharc/pull/36)), [DEV-85](https://linear.app/psols/issue/DEV-85) ([PR #39](https://github.com/markfrommn/marksharc/pull/39)), [DEV-86](https://linear.app/psols/issue/DEV-86) ([PR #40](https://github.com/markfrommn/marksharc/pull/40)) and [DEV-87](https://linear.app/psols/issue/DEV-87) ([PR #41](https://github.com/markfrommn/marksharc/pull/41)) are all **Done**.
 
 ## Boundaries
 

@@ -1,7 +1,7 @@
 # DEV-85 Completion spec renderer and dynamic candidate helper
 
-Deliver L8.1 from [COMPLETION-PLAN.md](COMPLETION-PLAN.md) under [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md)
-and [COMPLETION-SPEC.md](COMPLETION-SPEC.md) (sections 2, 3, 4, 5.1, and 5.2).
+Deliver L8.1 from [COMPLETION-PLAN.md](../COMPLETION-PLAN.md) under [MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md)
+and [COMPLETION-SPEC.md](../COMPLETION-SPEC.md) (sections 2, 3, 4, 5.1, and 5.2).
 
 ## Scope
 

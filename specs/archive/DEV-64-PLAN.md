@@ -1,7 +1,7 @@
 # DEV-64 Agent instructions for the public repository, swappable with a cwf profile
 
-Deliver L5 from [MARKSHARC-PLAN.md](MARKSHARC-PLAN.md) under
-[MARKSHARC-SPEC.md](MARKSHARC-SPEC.md) section 6.17, which this unit adds.
+Deliver L5 from [MARKSHARC-PLAN.md](../MARKSHARC-PLAN.md) under
+[MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md) section 6.17, which this unit adds.
 
 ## Decisions
 

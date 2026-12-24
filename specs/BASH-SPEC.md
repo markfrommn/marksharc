@@ -1,15 +1,16 @@
 # MarkSharc Interactive Bash Specification
 
-The design was approved on 2026-11-25. DEV-80 delivers the runtime and caller-state
-wrappers. [DEV-81](DEV-81-PLAN.md) covers tool integrations and version managers.
-[DEV-82](DEV-82-PLAN.md) covers native module and workflow parity. DEV-83 tracks
-completion, line-editor integration and final acceptance.
+The design was approved on 2026-11-25 and is delivered in full.
+[DEV-80](archive/DEV-80-PLAN.md) delivered the runtime and caller-state wrappers,
+[DEV-81](archive/DEV-81-PLAN.md) tool integrations and version managers,
+[DEV-82](archive/DEV-82-PLAN.md) native module and workflow parity, and
+[DEV-83](archive/DEV-83-PLAN.md) completion, line-editor integration and final acceptance.
 Issue: [DEV-61](https://linear.app/psols/issue/DEV-61/marksharc-l2-full-interactive-bash).
 Evidence date: 2026-11-25, checkout `624d27d`.
 Authority: [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md), especially sections 6, 6.16 and 10.
-This feature spec extends that contract. Delivery is tracked in
-[MARKSHARC-PLAN.md](MARKSHARC-PLAN.md); [DEV-61-PLAN.md](DEV-61-PLAN.md) covers the
-design/docs PR. Approval covers this design and decomposition, not runtime installation.
+This feature spec extends that contract. Delivery is recorded in
+[MARKSHARC-PLAN.md](MARKSHARC-PLAN.md); [DEV-61-PLAN.md](archive/DEV-61-PLAN.md) covers the
+design/docs PR.
 
 ## Supported versions and design decisions
 
@@ -32,10 +33,12 @@ Associative arrays are a convenience, rather than the reason to choose a version
 Use the existing starship, atuin, zoxide, fzf and Carapace tools. Add an optional,
 recommended **ble.sh >= 0.4** integration to supply suggestions, highlighting and a
 completion menu. The fully equipped profile is the parity target; absent tools retain
-documented fallbacks. The integration is approved; acquisition belongs to DEV-83's
-explicit install/update tooling and is not performed by the design/docs PR.
+documented fallbacks. Acquisition belongs to the explicit install/update tooling that
+DEV-83 added.
 
 ## Implementation baseline at `624d27d`
+
+This table records the state before DEV-80. It is not a list of open work.
 
 | Capability                | Current implementation and remaining work                                                                                                                                                                        |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -180,8 +183,8 @@ shell-native differences. Private zsh/Fish functions are not automatically porta
 ## Delivery boundaries
 
 This crosses the renderer, startup/reload lifecycle, caller-state protocol, many public
-modules, plugin acquisition, completion and CI. DEV-61 delivers the design/docs PR.
-Four implementation issues deliver the runtime behavior:
+modules, plugin acquisition, completion and CI. DEV-61 delivered the design/docs PR.
+Four implementation issues, all Done, delivered the runtime behavior:
 
 | Unit                                   | Issue                                           | Owned scope                                                                                                                                 | Acceptance boundary                                                                                                                                             |
 | -------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -190,13 +193,8 @@ Four implementation issues deliver the runtime behavior:
 | C — Native modules and workflow parity | [DEV-82](https://linear.app/psols/issue/DEV-82) | Navigation/keybindings; ps/ls/pager/editor/theme; titles/mux/ssh/X11; brew/git-worktree/cwf/herdr/launch; sync notification/greeting parity | Named public behaviors work in Bash, disabled features clean up, launch argv is literal and one-shot, directory navigation is verified in a PTY                 |
 | D — Completion, editor and acceptance  | [DEV-83](https://linear.app/psols/issue/DEV-83) | ble.sh acquisition/loading; Carapace/bash-completion/fzf; framework completions; explicit Bash CI matrix; user docs and final acceptance    | Fully equipped profile meets the matrix below; Readline and missing-tool modes are usable and accurately diagnosed                                              |
 
-Each unit extends specs/tests for its behavior and carries its own task plan. A is a
-prerequisite for B and C; D integrates all three. Intermediate PRs do not claim DEV-61's
-parity goal. At acceptance, update the parent plan's current capability statements and
-cross-references; mark the full feature shipped only after D. DEV-61 completion means
-the design/docs are delivered; it does not certify interactive Bash. Its conditional
-single-PR phase-lite path does not apply to this decomposition, and no execution skill
-or review exception is preselected for DEV-80–DEV-83.
+Each unit extended specs/tests for its behavior and carried its own task plan. A was a
+prerequisite for B and C; D integrated all three and holds the acceptance evidence.
 
 ## Verification and acceptance
 
@@ -259,8 +257,6 @@ generation/syntax/registration probes, not interactive integration certification
 
 The operator approved Bash 4.4+ full interaction, older-version environment-only
 fallback, no automatic shell replacement, optional recommended ble.sh and the four-PR
-decomposition on 2026-11-25. DEV-61 delivers specifications/planning plus the authorized
-Fish test-runner isolation fix; it does not implement interactive Bash.
-DEV-80 is blocked on DEV-61; DEV-81 and DEV-82 depend on DEV-80; DEV-83 depends on all
-three. Completed implementation prerequisites are recorded in the program plan and
-Linear. Each runtime issue requires its own task-level plan and verification evidence.
+decomposition on 2026-11-25. DEV-61 delivered specifications/planning plus the authorized
+Fish test-runner isolation fix. DEV-80 to DEV-83 delivered the runtime, and all five issues
+are Done. The archived task plans hold the verification evidence.

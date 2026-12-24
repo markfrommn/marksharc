@@ -21,5 +21,5 @@ A scratch installation verified that converting a legacy provider definition
 and rendering makes the generated command available in a fresh shell.
 
 The affected installation needs the private overlay migration described in
-[the provider guide](../docs/write-once.md). The `cwf-new` post-create hook
+[the provider guide](../../docs/write-once.md). The `cwf-new` post-create hook
 requires its own executable-hook migration under the DEV-51 contract.

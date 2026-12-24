@@ -105,7 +105,7 @@ inside an agent or a script go wrong:
   under trial scratch directories of its own as well.
 
 `MARKSHARC_VERBOSE=1` prints each module's env and init time.
-`specs/DEV-62-PLAN.md` gives an example of the method and its results.
+`specs/archive/DEV-62-PLAN.md` gives an example of the method and its results.
 
 ## Rules
 

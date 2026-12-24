@@ -9,7 +9,7 @@ runtime work belongs to DEV-80–DEV-83 and their per-issue task plans.
    Done; DEV-61 has no discussion comments at research time.
 2. Audit Bash env/render/startup, caller-state wrappers and public interactive modules;
    compare supported tool backends and Bash versions with primary upstream sources.
-   **Done.** See [BASH-SPEC.md](BASH-SPEC.md).
+   **Done.** See [BASH-SPEC.md](../BASH-SPEC.md).
 3. Verify the current Bash baseline and narrowly probe installed tool generation and
    interpreter compatibility in temporary HOME directories. **Done:** 29 Bash contract
    examples pass; Carapace rejects system Bash 3.2 and loads on Homebrew Bash 5.3.
@@ -18,7 +18,7 @@ runtime work belongs to DEV-80–DEV-83 and their per-issue task plans.
 5. Obtain the design decision required by DEV-61's process. **Done.** Bash 4.4+ full
    interaction, older-version env-only fallback, no automatic exec and optional
    recommended ble.sh are approved. No runtime installation occurs in this unit.
-6. Publish [BASH-SPEC.md](BASH-SPEC.md), reconcile the authoritative spec and parent
+6. Publish [BASH-SPEC.md](../BASH-SPEC.md), reconcile the authoritative spec and parent
    plan, and create scoped Linear issues/dependencies: DEV-80 (runtime/wrappers),
    DEV-81 (tool integrations/managers), DEV-82 (native modules/workflow), DEV-83
    (completion/editor/acceptance). Verify doc links, consistency and dependency edges;

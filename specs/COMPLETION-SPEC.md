@@ -2,7 +2,7 @@
 
 |                       |                                                                                                                                                                                                           |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Status                | Design and three-PR decomposition approved 2026-11-27                                                                                                                                                     |
+| Status                | Design approved 2026-11-27. Delivered in full by [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86) and [DEV-87](https://linear.app/psols/issue/DEV-87).    |
 | Source issue          | [DEV-84](https://linear.app/psols/issue/DEV-84) (L8.0 design/docs PR)                                                                                                                                     |
 | Implementation issues | [DEV-85](https://linear.app/psols/issue/DEV-85) (L8.1), [DEV-86](https://linear.app/psols/issue/DEV-86) (L8.2), [DEV-87](https://linear.app/psols/issue/DEV-87) (L8.3)                                    |
 | Authority             | [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md) (especially sections 6.1, 6.4, 6.5, 6.9, 6.15, 6.16, 10); [LAUNCH-SPEC.md](LAUNCH-SPEC.md) and [BASH-SPEC.md](BASH-SPEC.md) for command and Bash backend contracts |
@@ -13,7 +13,7 @@ This specification defines a single declarative completion format (`*.comp`), a 
 
 ## 1. Problem and baseline at `6fb1a49`
 
-Before L8, completions for MarkSharc's own commands are fragmented and incomplete:
+This section records the state before L8. Completions for MarkSharc's own commands were fragmented and incomplete:
 
 | Command          | Zsh                                                                                                                                      | Bash 4.4+                      | Fish                                                                                                                         | Carapace |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------- |
@@ -171,12 +171,12 @@ Staging and promotion rules:
 
 ### 5.3 Retirement of replaced hand-written files
 
-In L8.2 (`DEV-86`), once the four `.comp` specs are active and verified across all native shells, the replaced hand-written completion files are deleted:
+L8.2 (`DEV-86`) deleted the hand-written completion files that the four `.comp` specs replaced:
 
-- `core/fish/completions/marksharc.fish` (and empty `core/fish/completions/` registration if no other files remain)
+- `core/fish/completions/marksharc.fish` (and the empty `core/fish/completions/` registration)
 - `modules/launch/completions/zsh/_launch-session`, `_launch-repo`
 - `modules/launch/completions/fish/launch-session.fish`, `launch-repo.fish`
-- `modules/launch/completions/bash/launch-session.bash`, `launch-repo.bash`, `lib/workflow.bash` (Readline helpers move to `core/bash/complete.bash`)
+- `modules/launch/completions/bash/launch-session.bash`, `launch-repo.bash`, `lib/workflow.bash` (its Readline helpers are now in `core/bash/complete.bash`)
 - `modules/cwf/completions/zsh/_cwf-new`, `modules/cwf/completions/fish/cwf-new.fish`, `modules/cwf/completions/bash/cwf-new.bash`
 
 Unrelated static and generated completions (`modules/cwf/completions/bash/cwf.bash`, `modules/herdr/completions/bash/herdr.bash`, and `completion` / `completion-bash` directives) stay untouched.
