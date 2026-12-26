@@ -162,8 +162,8 @@ source \"\$MARKSHARC_HOME/core/zsh/zshenv.zsh\"" > "$HOME/.zshenv"
     printf '#!/bin/sh\necho ID >> "$OPLOG"\nexec /usr/bin/id "$@"\n' > "$TEST_ROOT/bin/id-stub"
     chmod +x "$TEST_ROOT/bin/id-stub"
     ms_run _ms_idcmd="$TEST_ROOT/bin/id-stub" -c 'umask' || return 1
-    local want=0022
-    [[ $(/usr/bin/id -u) != 0 && $(/usr/bin/id -gn) == $(/usr/bin/id -un) ]] && want=0002
+    local want=0077
+    [[ $(/usr/bin/id -u) != 0 && $(/usr/bin/id -gn) == $(/usr/bin/id -un) ]] && want=0007
     [[ $(<"$TEST_ROOT/out") == $want || $(<"$TEST_ROOT/out") == ${want#0} ]] || { cat "$TEST_ROOT/out"; return 2; }
     local first=$(wc -l < "$OPLOG")
     ms_run _ms_idcmd="$TEST_ROOT/bin/id-stub" -c 'umask' || return 3
