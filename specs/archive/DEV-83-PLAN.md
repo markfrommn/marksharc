@@ -1,6 +1,6 @@
 # DEV-83 Bash completion, line editor and acceptance
 
-Deliver L2.4 from [BASH-SPEC.md](BASH-SPEC.md) under [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md)
+Deliver L2.4 from [BASH-SPEC.md](../BASH-SPEC.md) under [MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md)
 sections 6.8 and 6.16. DEV-80 through DEV-82 supply the native runtime, tool adapters
 and public modules. DEV-55 supplies the opt-in Carapace options.
 

@@ -1,6 +1,6 @@
 # MarkSharc Program Plan
 
-> **For agentic workers:** this is the programme-level plan. Each entry below is one pull request and one Linear issue. Before starting an entry, write its task-level plan (superpowers:writing-plans), then execute it with superpowers:subagent-driven-development or superpowers:executing-plans.
+> **For agentic workers:** this is the programme-level plan. Each entry below is one pull request and one Linear issue. Before starting an entry, write its task-level plan in `specs/` (superpowers:writing-plans), then execute it with superpowers:subagent-driven-development or superpowers:executing-plans. Move the plan to `specs/archive/` when the issue is Done.
 
 **Goal:** Replace the shell support in `mark-desktop-files` with `marksharc`, a public, modular framework for zsh and fish with bash environment parity, without a day of broken shells on any host.
 
@@ -13,9 +13,9 @@ Interactive Bash (L2) has its own approved [BASH-SPEC.md](BASH-SPEC.md); [DEV-61
 design/docs PR, and [DEV-80](https://linear.app/psols/issue/DEV-80)–[DEV-83](https://linear.app/psols/issue/DEV-83) delivered the runtime.
 Declarative completions (L8) have their own approved [COMPLETION-SPEC.md](COMPLETION-SPEC.md)
 and [COMPLETION-PLAN.md](COMPLETION-PLAN.md); [DEV-84](https://linear.app/psols/issue/DEV-84) is the design/docs PR, and [DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87)
-deliver the renderer, command specs, and Carapace wiring.
+delivered the renderer, command specs, and Carapace wiring.
 
-**Tracking:** Linear project [MarkSharc](https://linear.app/psols/project/marksharc-3ff9057f0630/issues), team Public. Planning issue [DEV-33](https://linear.app/psols/issue/DEV-33) (Done). Milestones track the phases below; status synced against Linear on 2026-11-27.
+**Tracking:** Linear project [MarkSharc](https://linear.app/psols/project/marksharc-3ff9057f0630/issues), team Public. Planning issue [DEV-33](https://linear.app/psols/issue/DEV-33) (Done). Milestones track the phases below; status synced against Linear on 2026-12-24.
 
 ## Global constraints
 
@@ -39,30 +39,26 @@ deliver the renderer, command specs, and Carapace wiring.
 | 3. Modernization         | marksharc (+ overlay [DEV-69](https://linear.app/psols/issue/DEV-69)) | **Done** (15/15)                                               | Rendered env, bash env, write-once commands, Day 0/Day 2, mux adapters, interactive upgrades, Carapace, push sync, launch commands | [DEV-49](https://linear.app/psols/issue/DEV-49), [DEV-50](https://linear.app/psols/issue/DEV-50), [DEV-68](https://linear.app/psols/issue/DEV-68), [DEV-69](https://linear.app/psols/issue/DEV-69), [DEV-51](https://linear.app/psols/issue/DEV-51), [DEV-52](https://linear.app/psols/issue/DEV-52), [DEV-53](https://linear.app/psols/issue/DEV-53), [DEV-54](https://linear.app/psols/issue/DEV-54), [DEV-55](https://linear.app/psols/issue/DEV-55), [DEV-56](https://linear.app/psols/issue/DEV-56), [DEV-78](https://linear.app/psols/issue/DEV-78), [DEV-79](https://linear.app/psols/issue/DEV-79), [DEV-74](https://linear.app/psols/issue/DEV-74), [DEV-75](https://linear.app/psols/issue/DEV-75), [DEV-76](https://linear.app/psols/issue/DEV-76) |
 | 4.1 Fish                 | marksharc                                                             | **Done** (2/2)                                                 | Fish on the same structure                                                                                                         | [DEV-57](https://linear.app/psols/issue/DEV-57), [DEV-58](https://linear.app/psols/issue/DEV-58)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 4.2 Interactive Bash     | marksharc                                                             | **Done** (5/5)                                                 | Full interactive Bash 4.4+ parity and Bash 3.2 env compatibility                                                                   | [DEV-61](https://linear.app/psols/issue/DEV-61) (L2 design), [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-81](https://linear.app/psols/issue/DEV-81), [DEV-82](https://linear.app/psols/issue/DEV-82), [DEV-83](https://linear.app/psols/issue/DEV-83) (L2.1–L2.4)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 5. Advanced/Forward      | marksharc                                                             | **In Progress** (3 Done, 4 Active/Todo, 1 Backlog, 1 Deferred) | Opt-in mise, coexist install, declarative completions (L8), legacy history import (L9)                                             | Done: [DEV-62](https://linear.app/psols/issue/DEV-62) (L3), [DEV-72](https://linear.app/psols/issue/DEV-72) (L6), [DEV-63](https://linear.app/psols/issue/DEV-63) (L4); Active/Todo: [DEV-84](https://linear.app/psols/issue/DEV-84) (L8 design), [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86), [DEV-87](https://linear.app/psols/issue/DEV-87) (L8.1–L8.3); Backlog: [DEV-65](https://linear.app/psols/issue/DEV-65) (L9); Deferred: [DEV-60](https://linear.app/psols/issue/DEV-60) (L1)                                                                                                                                                                                                                |
-| 6. Cleanup/Wrapup & Bugs | marksharc / mark-desktop-files                                        | **In Progress** (1 Done, 7 Backlog)                            | Housekeeping complete; docs, doctor/pager polish, UX retro, and final `mark-desktop-files` shell removal remain                    | Done: [DEV-77](https://linear.app/psols/issue/DEV-77) (P3.12); Backlog: [DEV-70](https://linear.app/psols/issue/DEV-70) (pager `MANPATH` bug), [DEV-67](https://linear.app/psols/issue/DEV-67) (W1), [DEV-66](https://linear.app/psols/issue/DEV-66) (W2), [DEV-47](https://linear.app/psols/issue/DEV-47) (P2.7), [DEV-64](https://linear.app/psols/issue/DEV-64) (L5), [DEV-73](https://linear.app/psols/issue/DEV-73) (W3), [DEV-59](https://linear.app/psols/issue/DEV-59) (WY)                                                                                                                                                                                                                                                                           |
+| 5. Advanced/Forward | marksharc | **Done** (8 Done, 1 Deferred) | Opt-in mise, coexist install, declarative completions (L8), legacy history import (L9) | Done: [DEV-62](https://linear.app/psols/issue/DEV-62) (L3), [DEV-72](https://linear.app/psols/issue/DEV-72) (L6), [DEV-63](https://linear.app/psols/issue/DEV-63) (L4), [DEV-84](https://linear.app/psols/issue/DEV-84) (L8 design), [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86), [DEV-87](https://linear.app/psols/issue/DEV-87) (L8.1–L8.3), [DEV-65](https://linear.app/psols/issue/DEV-65) (L9); Deferred: [DEV-60](https://linear.app/psols/issue/DEV-60) (L1) |
+| 6. Cleanup/Wrapup & Bugs | marksharc / mark-desktop-files | **In Progress** (6 Done, 7 Backlog) | Housekeeping, docs, agent guide and doctor/pager fixes complete; two small `git-worktree` fixes, a Carapace completion fix, overlay shell parity, UX retro, `mark-desktop-files` shell removal and spec closeout remain | Done: [DEV-77](https://linear.app/psols/issue/DEV-77) (P3.12), [DEV-70](https://linear.app/psols/issue/DEV-70) (W3), [DEV-67](https://linear.app/psols/issue/DEV-67) (W1), [DEV-66](https://linear.app/psols/issue/DEV-66) (W2), [DEV-47](https://linear.app/psols/issue/DEV-47) (P2.7), [DEV-64](https://linear.app/psols/issue/DEV-64) (L5); Backlog: [DEV-89](https://linear.app/psols/issue/DEV-89), [DEV-90](https://linear.app/psols/issue/DEV-90), [DEV-91](https://linear.app/psols/issue/DEV-91), [DEV-95](https://linear.app/psols/issue/DEV-95), [DEV-73](https://linear.app/psols/issue/DEV-73) (WX), [DEV-59](https://linear.app/psols/issue/DEV-59) (WY), [DEV-88](https://linear.app/psols/issue/DEV-88) (WZ) |
 
-Total tracked in Linear: 55 issues ([DEV-33](https://linear.app/psols/issue/DEV-33)–[DEV-87](https://linear.app/psols/issue/DEV-87)): **42 Done**, **1 In Progress** ([DEV-84](https://linear.app/psols/issue/DEV-84)), **3 Todo** ([DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87)), **8 Backlog** ([DEV-47](https://linear.app/psols/issue/DEV-47), [DEV-59](https://linear.app/psols/issue/DEV-59), [DEV-64](https://linear.app/psols/issue/DEV-64), [DEV-65](https://linear.app/psols/issue/DEV-65), [DEV-66](https://linear.app/psols/issue/DEV-66), [DEV-67](https://linear.app/psols/issue/DEV-67), [DEV-70](https://linear.app/psols/issue/DEV-70), [DEV-73](https://linear.app/psols/issue/DEV-73)), and **1 Deferred** ([DEV-60](https://linear.app/psols/issue/DEV-60)).
+Total tracked in the Linear project: 60 issues ([DEV-33](https://linear.app/psols/issue/DEV-33)–[DEV-91](https://linear.app/psols/issue/DEV-91) and [DEV-95](https://linear.app/psols/issue/DEV-95)): **52 Done**, **7 Backlog** ([DEV-59](https://linear.app/psols/issue/DEV-59), [DEV-73](https://linear.app/psols/issue/DEV-73), [DEV-88](https://linear.app/psols/issue/DEV-88), [DEV-89](https://linear.app/psols/issue/DEV-89), [DEV-90](https://linear.app/psols/issue/DEV-90), [DEV-91](https://linear.app/psols/issue/DEV-91), [DEV-95](https://linear.app/psols/issue/DEV-95)), and **1 Deferred** ([DEV-60](https://linear.app/psols/issue/DEV-60)). Nothing is in progress.
+
+Two framework changes came from outside the project, from issues PSOLS-45 and PSOLS-46 (both Done): [PR #46](https://github.com/markfrommn/marksharc/pull/46) makes `bootstrap` skip a missing Homebrew on Linux and adds the `homebrew` installer and `install --help`/`--list`; [PR #47](https://github.com/markfrommn/marksharc/pull/47) adds the `doctor` directive for module and overlay checks.
 
 ## Forward plan (remaining items)
 
-Ordered execution sequence for the remaining open work (excluding Deferred [DEV-60](https://linear.app/psols/issue/DEV-60)):
+Suggested order for the open work (excluding Deferred [DEV-60](https://linear.app/psols/issue/DEV-60)). The first four are small and independent of each other; WZ goes last because it retires this plan.
 
-| Sequence                                         | Entry | Issue                                           | Repo               | Status      | Focus                                                                                                                     |
-| ------------------------------------------------ | ----- | ----------------------------------------------- | ------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 1                                                | L8.0  | [DEV-84](https://linear.app/psols/issue/DEV-84) | marksharc          | In Progress | Declarative completion spec and plan ([COMPLETION-SPEC.md](COMPLETION-SPEC.md), [COMPLETION-PLAN.md](COMPLETION-PLAN.md)) |
-| 2                                                | L8.1  | [DEV-85](https://linear.app/psols/issue/DEV-85) | marksharc          | Todo        | Offline `core/cli/complete` helper, `.comp` parser, and four-target renderer                                              |
-| 3                                                | L8.2  | [DEV-86](https://linear.app/psols/issue/DEV-86) | marksharc          | Todo        | `.comp` specs for `marksharc`, `launch-session`, `launch-repo`, and `cwf-new`; native zsh/Bash/Fish parity                |
-| 4                                                | L8.3  | [DEV-87](https://linear.app/psols/issue/DEV-87) | marksharc          | Todo        | Carapace managed symlinks, cache invalidation, precedence, `doctor`/`uninstall`, and docs                                 |
-| 5                                                | L9    | [DEV-65](https://linear.app/psols/issue/DEV-65) | marksharc          | Done        | Migrate legacy history import script and specs from `mark-desktop-files`                                                  |
-| 6                                                | W1    | [DEV-67](https://linear.app/psols/issue/DEV-67) | marksharc          | Backlog     | Detect blocked `compinit`/newuser prompts in `doctor` and test against a real `compinit` prompt                           |
-| 7                                                | W2    | [DEV-66](https://linear.app/psols/issue/DEV-66) | marksharc          | Backlog     | Eliminate 5 s Linux startup timeout waits across five `doctor_spec.sh` cases (coordinate with [DEV-67](https://linear.app/psols/issue/DEV-67)) |
-| 8                                                | W3 Bug | [DEV-70](https://linear.app/psols/issue/DEV-70) | marksharc         | Backlog     | Fix `pager` module overwriting `MANPATH` and hiding Homebrew / PATH-derived man pages                                     |
-| 9                                                | P2.7  | [DEV-47](https://linear.app/psols/issue/DEV-47) | marksharc          | In Progress | Final user documentation, generated module reference CI check, and bug/gap doc closeout                                   |
-| 10                                               | L5    | [DEV-64](https://linear.app/psols/issue/DEV-64) | marksharc          | In Review   | Public provider-neutral `AGENTS.md` (cwf-swappable) without tracking personal agent config                                |
-| 11                                               | WX    | [DEV-73](https://linear.app/psols/issue/DEV-73) | marksharc          | Backlog     | 1–2 week daily-use UX retrospective (including Carapace default UI / bridges / excludes evaluation)                       |
-| 12                                               | WY    | [DEV-59](https://linear.app/psols/issue/DEV-59) | mark-desktop-files | Backlog     | Remove retired shell startup code from `mark-desktop-files`, leaving only the overlay                                     |
-| 13                                               | WZ    | [DEV-88](https://linear.app/psols/issue/DEV-88) | mark-desktop-files | Backlog     | Spec Closeout                                                                                                             |
+| Sequence | Entry | Issue | Repo | Status | Focus |
+| --- | --- | --- | --- | --- | --- |
+| 1 | — | [DEV-95](https://linear.app/psols/issue/DEV-95) | marksharc | Backlog | Stop `launch-repo --base-only` offering worktrees under Carapace where `/bin/sh` is dash, and run that example in CI; its local failure stops `tests/check` early |
+| 2 | — | [DEV-90](https://linear.app/psols/issue/DEV-90) | marksharc | Backlog | Return the helper's failure status from the zsh `git-managed` and `git-unmanaged` functions, as Bash and fish do |
+| 3 | — | [DEV-89](https://linear.app/psols/issue/DEV-89) | marksharc | Backlog | Decide `gwt-clean`'s undocumented `FORCE` override (remove it, or document and test it) and correct its two swapped messages |
+| 4 | — | [DEV-91](https://linear.app/psols/issue/DEV-91) | mark-desktop-files | Backlog | Add fish and Bash halves for the overlay's `convoy`, `site-bac` and envman code, or record them as zsh-only |
+| 5 | WX | [DEV-73](https://linear.app/psols/issue/DEV-73) | marksharc | Backlog | 1–2 week daily-use UX retrospective, including the Carapace evaluation and the real-tool checks carried from P2.7 |
+| 6 | WY | [DEV-59](https://linear.app/psols/issue/DEV-59) | mark-desktop-files | Backlog | Remove retired shell startup code, leaving the overlay and the non-shell files |
+| 7 | WZ | [DEV-88](https://linear.app/psols/issue/DEV-88) | marksharc | Backlog | Spec closeout: retire this plan and `MARKSHARC-SPEC.md` to `specs/archive/` behind generic `PLAN.md` and `SPEC.md` files |
 
 ## Dependencies
 
@@ -98,7 +94,9 @@ flowchart LR
   P3_9_4["P3.9.4 DEV-76"]
   P4_1["P4.1 DEV-57"]
   P4_2["P4.2 DEV-58"]
+  WX["WX DEV-73"]
   WY["WY DEV-59"]
+  WZ["WZ DEV-88"]
   L1["L1 DEV-60"]
   L2["L2 design DEV-61"]
   L2_1["L2.1 DEV-80"]
@@ -113,6 +111,7 @@ flowchart LR
   L8_1["L8.1 DEV-85"]
   L8_2["L8.2 DEV-86"]
   L8_3["L8.3 DEV-87"]
+  L9["L9 DEV-65"]
   P1_1 --> P1_2
   P1_2 --> P1_3
   P1_2 --> P1_4
@@ -173,6 +172,9 @@ flowchart LR
   L8 --> L8_1
   L8_1 --> L8_2
   L8_2 --> L8_3
+  P2_2 --> L9
+  P2_4 --> WX
+  P2_4 --> WZ
 ```
 
 **Critical path to MVP:** P1.1 → P1.2 → P1.4 → P1.5 and P1.6 → P1.7 → P2.2 → P2.3 → P2.5 → P2.6.
@@ -299,7 +301,7 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 - `atuin stats` reflects the imported entries.
 - No history file grows in the repo or in HOME after a session.
 
-**Outcome:** Delivered in [PR #11](https://github.com/markfrommn/mark-desktop-files/pull/11), pending human merge. The spike chose the histdb route: a temporary zsh-histdb database imported with `atuin import zsh-hist-db` keeps each entry's directory, timestamp, duration and host label, with plain `atuin import zsh` (no directories) when `sqlite3` is missing. The Mac and sol imports are an operator step after the dry run; pick one route and stay on it, because switching routes can duplicate rows.
+**Outcome:** Delivered in [PR #11](https://github.com/markfrommn/mark-desktop-files/pull/11) (merged). The spike chose the histdb route: a temporary zsh-histdb database imported with `atuin import zsh-hist-db` keeps each entry's directory, timestamp, duration and host label, with plain `atuin import zsh` (no directories) when `sqlite3` is missing. The Mac and sol imports are an operator step after the dry run; pick one route and stay on it, because switching routes can duplicate rows.
 
 #### P1.4 — Zsh core loader and session classes ([DEV-37](https://linear.app/psols/issue/DEV-37)) — Done
 
@@ -370,7 +372,7 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 - In the `legacy` module, `build_path` activates gvm and detects Go only when `MARKSHARC_SESSION` is `interactive`, and never passes `--default`. Agent and batch shells get gvm's Go by PATH only: the default environment's `gvm_go_name`, read with builtins, or the newest `~/.gvm/gos/go*`, with no sourcing and no forks. Keep that split in `go-gvm`.
 - Fortune is opt-in through `set legacy.greeting on`; carry that option to the `greeting` module.
 
-**Outcome:** Delivered in [PR #13](https://github.com/markfrommn/mark-desktop-files/pull/13), pending human merge; task plan `docs/superpowers/plans/2026-11-20-dev-38-zsh-env-tool-modules.md` in `mark-desktop-files`. Operator decision: version-manager paths (gvm, nvm, pyenv shims) go in a new `manager` tier ahead of `brew` in every session class, a deviation from the old 6.7 order now written into the spec. One builtin Go selector serves every session class (gvm's default environment, else the newest Go), and `GOROOT` follows the first `go` on PATH. Intended PATH changes on the Mac: nvm's default node first in batch, agent and login shells; `~/.bun/bin` and `~/Library/pnpm` in the `user` tier; interactive shells on the default Go instead of the next-newest. `requires command` is checked at each module's turn against the live PATH plus pending tier directories.
+**Outcome:** Delivered in [PR #13](https://github.com/markfrommn/mark-desktop-files/pull/13) (merged); task plan `docs/superpowers/plans/2026-11-20-dev-38-zsh-env-tool-modules.md` in `mark-desktop-files`. Operator decision: version-manager paths (gvm, nvm, pyenv shims) go in a new `manager` tier ahead of `brew` in every session class, a deviation from the old 6.7 order now written into the spec. One builtin Go selector serves every session class (gvm's default environment, else the newest Go), and `GOROOT` follows the first `go` on PATH. Intended PATH changes on the Mac: nvm's default node first in batch, agent and login shells; `~/.bun/bin` and `~/Library/pnpm` in the `user` tier; interactive shells on the default Go instead of the next-newest. `requires command` is checked at each module's turn against the live PATH plus pending tier directories.
 
 **Notes for the implementer (from [DEV-38](https://linear.app/psols/issue/DEV-38)):**
 
@@ -408,7 +410,7 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 - All specs pass.
 - `cwf-new`, `gwt-clean`, `claudek`, and `collie-default` are checked by hand on the Mac.
 
-**Outcome:** Delivered in [PR #14](https://github.com/markfrommn/mark-desktop-files/pull/14), pending human merge; task plan `docs/superpowers/plans/2026-11-20-dev-39-system-workflow-modules.md` in `mark-desktop-files`. The twelve modules plus `cloud` (`install-krew`) hold the system and workflow code. Three transitional modules, `convoy`, `mdf` and `mark-tools`, hold the personal code that P1.7 moves. The `legacy` module and every old `zsh.*` file are gone, so `config/zsh` holds `core/`, `modules/`, and the `.zshenv.linux` and `.zshenv.mac` stubs. The ssh-agent cache is `$XDG_STATE_HOME/marksharc/ssh-agent/agent.<host>.sh`; the old `~/tmp/private` file moves there once, and a symlinked, foreign or group/world-writable source is refused. `cwf-new` runs `cwf_new_post_create_hooks` and `gwt-clean` runs `gwt_clean_pre_remove_hooks`; a failing or undefined hook stops the command and keeps the session or worktree. Operator decision: the 6.4 band 90–99 is last-running init (`titles` 90, `x11` 91, `ssh-agent` 93), with 95 and above kept for line-editor plugins, so `greeting` moved from 98 to 94. The hand checks on the Mac are an operator step after merge.
+**Outcome:** Delivered in [PR #14](https://github.com/markfrommn/mark-desktop-files/pull/14) (merged); task plan `docs/superpowers/plans/2026-11-20-dev-39-system-workflow-modules.md` in `mark-desktop-files`. The twelve modules plus `cloud` (`install-krew`) hold the system and workflow code. Three transitional modules, `convoy`, `mdf` and `mark-tools`, hold the personal code that P1.7 moves. The `legacy` module and every old `zsh.*` file are gone, so `config/zsh` holds `core/`, `modules/`, and the `.zshenv.linux` and `.zshenv.mac` stubs. The ssh-agent cache is `$XDG_STATE_HOME/marksharc/ssh-agent/agent.<host>.sh`; the old `~/tmp/private` file moves there once, and a symlinked, foreign or group/world-writable source is refused. `cwf-new` runs `cwf_new_post_create_hooks` and `gwt-clean` runs `gwt_clean_pre_remove_hooks`; a failing or undefined hook stops the command and keeps the session or worktree. Operator decision: the 6.4 band 90–99 is last-running init (`titles` 90, `x11` 91, `ssh-agent` 93), with 95 and above kept for line-editor plugins, so `greeting` moved from 98 to 94. The hand checks on the Mac are an operator step after merge.
 
 #### P1.7 — Carve out the private overlay ([DEV-40](https://linear.app/psols/issue/DEV-40)) — Done
 
@@ -438,7 +440,7 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 - The overlay link exists on the Mac and sol.
 - Behaviour is unchanged.
 
-**Repository outcome ([DEV-40](https://linear.app/psols/issue/DEV-40)):** Prepared in [PR #16](https://github.com/markfrommn/mark-desktop-files/pull/16), pending human review and merge. The private overlay and portable-tree lint are implemented. Hermetic zsh tests exercise the loader, private modules and startup; they do not certify behavior on an installed host. The Mac and sol links and their installed checks remain pending after human merge. Linux runtime and real CWF/provider integrations remain unverified by this change. See `docs/marksharc-overlay.md` in `mark-desktop-files`.
+**Repository outcome ([DEV-40](https://linear.app/psols/issue/DEV-40)):** Delivered in [PR #16](https://github.com/markfrommn/mark-desktop-files/pull/16) (merged). The private overlay and portable-tree lint are implemented. Hermetic zsh tests exercise the loader, private modules and startup; they do not certify behavior on an installed host. Installing the links on the Mac and sol was an operator step after merge. Linux runtime and real CWF/provider integrations remain unverified by this change. See `docs/marksharc-overlay.md` in `mark-desktop-files`.
 
 **Notes for the implementer (from [DEV-37](https://linear.app/psols/issue/DEV-37)):**
 
@@ -506,7 +508,7 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 
 - A shell started with `MARKSHARC_HOME=/data/work/mark/marksharc` loads the environment and tool modules on the Mac.
 
-**Outcome:** Delivered in [PR #2](https://github.com/markfrommn/marksharc/pull/2), pending human review and merge. Source revision `dcdb605a36bdf821b39eddd5f0bd2095bc7ec81d`. The zsh core loader lives at `core/zsh` and the 26 P1.5 environment and tool modules at `modules/`, with the moved zsh suites, the cross-shell contract suite wired into CI, the repo hygiene suite and the personal-value lint over the portable tree. Final independent local gate counts: lint 50 files; zsh 198/198; contract 4/4; repo 26/26. The first Ubuntu run exposed competing global and insecure-directory `compinit` prompts plus a non-hermetic no-Go fixture; the fix makes the completion module the sole audited, non-interactive owner and the fixture independent of `/usr/bin`. Hosted run [44899859687](https://github.com/markfrommn/marksharc/actions/runs/44899859687) passed every check on macOS and Ubuntu at `5aaf370`; CI continues to verify each exact PR head. A shell started with the literal installed path `MARKSHARC_HOME=/data/work/mark/marksharc` remains an operator check after merge; the pre-merge runtime checks used this worktree with an isolated HOME. Follow-up [DEV-65](https://linear.app/psols/issue/DEV-65) records the legacy history import executable and its specs, deliberately not moved with this unit.
+**Outcome:** Delivered in [PR #2](https://github.com/markfrommn/marksharc/pull/2) (merged). Source revision `dcdb605a36bdf821b39eddd5f0bd2095bc7ec81d`. The zsh core loader lives at `core/zsh` and the 26 P1.5 environment and tool modules at `modules/`, with the moved zsh suites, the cross-shell contract suite wired into CI, the repo hygiene suite and the personal-value lint over the portable tree. Final independent local gate counts: lint 50 files; zsh 198/198; contract 4/4; repo 26/26. The first Ubuntu run exposed competing global and insecure-directory `compinit` prompts plus a non-hermetic no-Go fixture; the fix makes the completion module the sole audited, non-interactive owner and the fixture independent of `/usr/bin`. Hosted run [44899859687](https://github.com/markfrommn/marksharc/actions/runs/44899859687) passed every check on macOS and Ubuntu at `5aaf370`; CI continues to verify each exact PR head. A shell started with the literal installed path `MARKSHARC_HOME=/data/work/mark/marksharc` remains an operator check after merge; the pre-merge runtime checks used this worktree with an isolated HOME. Follow-up [DEV-65](https://linear.app/psols/issue/DEV-65) records the legacy history import executable and its specs, deliberately not moved with this unit.
 
 #### P2.3 — Move the system and workflow modules ([DEV-43](https://linear.app/psols/issue/DEV-43)) — Done
 
@@ -530,7 +532,7 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 
 - A shell started from the new repo with the overlay behaves the same as the in-place version on the Mac.
 
-**Outcome:** Delivered in [PR #3](https://github.com/markfrommn/marksharc/pull/3), pending human review and merge; task plan [2026-11-21-dev-43-move-system-workflow-modules.md](../docs/superpowers/plans/2026-11-21-dev-43-move-system-workflow-modules.md). Source revision `4f8469cf1544347e342289cf7d9f5bf1c29fa7e0` (origin/main). The 13 system and workflow modules (agent, ssh-agent, x11, docker, mux, titles, herdr, wezterm, cc-providers, git-worktree, cwf, fish-bridge, cloud) live at `modules/` with their module-local specs linked from `tests/spec/zsh/modules/`; `system_modules_spec` moved with the author's private-overlay assertions reproduced against a synthesized overlay with neutral values. The P1.6 coverage [DEV-42](https://linear.app/psols/issue/DEV-42) trimmed from the shared specs is restored the same way. Two source-state defects were exposed by the moved specs and resolved with failing evidence first: `cwf_spec` now pins the PR #18 codegraph reindex gate (init only when the session carries `.codegraph/.gitignore`; new `no-index` example), and `cleanup_spec` resolves a merge conflict committed upstream in PR #17 to the side that matches `gwt-clean`'s current invocations and the spec's `no-env` mode. `provider_cli_spec` did not move: it tests the source's `bin/model-test-provider.sh`, which has no destination in this layout (same treatment as [DEV-42](https://linear.app/psols/issue/DEV-42)'s `history_import_spec`). Final local gate counts on Linux: lint 57 files; zsh 304 examples, 0 failures, 1 platform skip; contract 4/4; repo 26/26; personal-value lint green over the enlarged portable tree. The final Mac in-place comparison is **unverified**: it cannot run from the Linux worktree and remains a manual acceptance step after merge. Hosted macOS and Ubuntu CI pass on PR #3.
+**Outcome:** Delivered in [PR #3](https://github.com/markfrommn/marksharc/pull/3) (merged); task plan [2026-11-21-dev-43-move-system-workflow-modules.md](../docs/superpowers/plans/2026-11-21-dev-43-move-system-workflow-modules.md). Source revision `4f8469cf1544347e342289cf7d9f5bf1c29fa7e0` (origin/main). The 13 system and workflow modules (agent, ssh-agent, x11, docker, mux, titles, herdr, wezterm, cc-providers, git-worktree, cwf, fish-bridge, cloud) live at `modules/` with their module-local specs linked from `tests/spec/zsh/modules/`; `system_modules_spec` moved with the author's private-overlay assertions reproduced against a synthesized overlay with neutral values. The P1.6 coverage [DEV-42](https://linear.app/psols/issue/DEV-42) trimmed from the shared specs is restored the same way. Two source-state defects were exposed by the moved specs and resolved with failing evidence first: `cwf_spec` now pins the PR #18 codegraph reindex gate (init only when the session carries `.codegraph/.gitignore`; new `no-index` example), and `cleanup_spec` resolves a merge conflict committed upstream in PR #17 to the side that matches `gwt-clean`'s current invocations and the spec's `no-env` mode. `provider_cli_spec` did not move: it tests the source's `bin/model-test-provider.sh`, which has no destination in this layout (same treatment as [DEV-42](https://linear.app/psols/issue/DEV-42)'s `history_import_spec`). Final local gate counts on Linux: lint 57 files; zsh 304 examples, 0 failures, 1 platform skip; contract 4/4; repo 26/26; personal-value lint green over the enlarged portable tree. The final Mac in-place comparison is **unverified**: it cannot run from the Linux worktree and remains a manual acceptance step after merge. Hosted macOS and Ubuntu CI pass on PR #3.
 
 #### P2.4 — Installer, stubs, and CLI base ([DEV-44](https://linear.app/psols/issue/DEV-44)) — Done
 
@@ -558,17 +560,17 @@ Rollback at any point before WY: `marksharc uninstall` restores the previous stu
 
 - A clean macOS account or Linux container reaches a working shell with the template overlay from the README command.
 
-**Outcome:** Delivered in [PR #4](https://github.com/markfrommn/marksharc/pull/4), pending human review and merge; task plan [2026-11-21-dev-44-installer-stubs-cli-base.md](../docs/superpowers/plans/2026-11-21-dev-44-installer-stubs-cli-base.md).
+**Outcome:** Delivered in [PR #4](https://github.com/markfrommn/marksharc/pull/4) (merged); task plan [2026-11-21-dev-44-installer-stubs-cli-base.md](../docs/superpowers/plans/2026-11-21-dev-44-installer-stubs-cli-base.md).
 
 - **Installer and stub:** `install.sh` (POSIX sh) uses `--home`, else its own checkout, else clones into `${XDG_DATA_HOME:-~/.local/share}/marksharc` (`MARKSHARC_REPO` overrides the source). It moves all five HOME zsh dotfiles into a manifest-backed backup and writes a single `~/.zshenv` stub, which falls back to a minimal PATH and one stderr line when the core fails to load. It never runs `chsh`.
 - **CLI:** `marksharc` provides `version`, `module list|enable|disable` and `uninstall [--purge]`; `reload` is an interactive-shell function, so module file-scope declarations now use `-g` (spec 6.4). These installer choices were made by the operator in the phase session.
 - **Gates:** local gates on macOS: lint 66 files; zsh 331, contract 4, install 40, repo 26 examples, 0 failures.
-- **Day 0 verification:** `tests/e2e/install-e2e.sh` passes in a `debian:stable-slim` container for both the `--home` and the piped clone installs, and CI runs it on macOS and Ubuntu. The literal README `curl … | sh` command remains a manual check once the repository is public; it is private today.
+- **Day 0 verification:** `tests/e2e/install-e2e.sh` passes in a `debian:stable-slim` container for both the `--home` and the piped clone installs, and CI runs it on macOS and Ubuntu. The literal README `curl … | sh` command was verified in a clean container by P2.7 ([PR #44](https://github.com/markfrommn/marksharc/pull/44)).
 
 #### P2.4.1 — Enhance installer ([DEV-71](https://linear.app/psols/issue/DEV-71)) — Done
 
 Extend P2.4 with the remaining Bash login-file backups and opt-in Fish
-configuration cleanup. The [DEV-71 plan](DEV-71-PLAN.md) covers migration,
+configuration cleanup. The [DEV-71 plan](archive/DEV-71-PLAN.md) covers migration,
 rollback, and verification on clean and existing accounts.
 
 #### P2.5 — Sync and doctor ([DEV-45](https://linear.app/psols/issue/DEV-45)) — Done
@@ -597,8 +599,8 @@ rollback, and verification on clean and existing accounts.
 - A change pushed from the Mac reaches sol with one `marksharc sync`.
 - sol shows the behind-notice before syncing.
 
-**Outcome:** Implemented in [PR #5](https://github.com/markfrommn/marksharc/pull/5),
-pending human merge. [DEV-45](https://linear.app/psols/issue/DEV-45) adds fast-forward-only sync, pinned plugin refresh, a
+**Outcome:** Implemented in [PR #5](https://github.com/markfrommn/marksharc/pull/5)
+(merged). [DEV-45](https://linear.app/psols/issue/DEV-45) adds fast-forward-only sync, pinned plugin refresh, a
 throttled detached behind check, minimal update, and doctor diagnostics. Local
 bare-repository tests exercise a pushed change, a subsequent PTY notice and sync;
 the actual Mac-to-sol transfer and notice remain unverified on those hosts.
@@ -633,7 +635,7 @@ The renderer remains P3.1; MVP refreshes the existing caches and environment ID.
 
 **Outcome:** Completed in [PR #6](https://github.com/markfrommn/marksharc/pull/6) and marked Done in Linear. Follow-up doctor test improvements were split into [DEV-66](https://linear.app/psols/issue/DEV-66) (W2) and [DEV-67](https://linear.app/psols/issue/DEV-67) (W1).
 
-#### P2.7 — User documentation and spec migration ([DEV-47](https://linear.app/psols/issue/DEV-47)) — In Progress
+#### P2.7 — User documentation and spec migration ([DEV-47](https://linear.app/psols/issue/DEV-47)) — Done
 
 - **Repo:** marksharc
 - **Estimate:** 5
@@ -659,7 +661,9 @@ The renderer remains P3.1; MVP refreshes the existing caches and environment ID.
 
 - Someone following only the README installs successfully in a clean container.
 
-**Task plan and closeout record:** [DEV-47-PLAN.md](DEV-47-PLAN.md).
+**Outcome:** Delivered in [PR #44](https://github.com/markfrommn/marksharc/pull/44). The README and `docs/` pages, the generated module reference, the current-state specification and the CI docs checks are in place. The README's clone and `curl | sh` blocks both installed in a fresh `ubuntu:24.04` container. The legacy lists are closed out; what was carried is in [DEV-89](https://linear.app/psols/issue/DEV-89), [DEV-90](https://linear.app/psols/issue/DEV-90), [DEV-91](https://linear.app/psols/issue/DEV-91) and a checklist on [DEV-73](https://linear.app/psols/issue/DEV-73).
+
+**Task plan and closeout record:** [DEV-47-PLAN.md](archive/DEV-47-PLAN.md).
 
 #### P2.8 — Test coverage to 90% of the contract inventory ([DEV-48](https://linear.app/psols/issue/DEV-48)) — Done
 
@@ -767,7 +771,7 @@ passed the full suites and install e2e on macOS and Ubuntu.
 - **Repo:** marksharc
 - **Estimate:** 2
 - **Depends on:** P3.1 ([DEV-49](https://linear.app/psols/issue/DEV-49))
-- **Task plan:** [DEV-68-PLAN.md](DEV-68-PLAN.md)
+- **Task plan:** [DEV-68-PLAN.md](archive/DEV-68-PLAN.md)
 
 **Outcome:** Completed in [PR #12](https://github.com/markfrommn/marksharc/pull/12). `marksharc doctor` verifies installer-managed Bash stubs by manifest checksum (eliminating the false-positive foreign-dotfile report) and detects legacy `.provider` files for an enabled `cc-providers` module.
 
@@ -800,7 +804,7 @@ passed the full suites and install e2e on macOS and Ubuntu.
 
 **Outcome:** Implemented in [PR #8](https://github.com/markfrommn/marksharc/pull/8). [DEV-51](https://linear.app/psols/issue/DEV-51) delivers write-once commands, caller-state directives, executable hooks, data-only
 providers and private generated shims. Local checks and hosted macOS/Ubuntu checks and install e2e
-pass; [the task plan](DEV-51-PLAN.md) records validation and migration details. Live external service
+pass; [the task plan](archive/DEV-51-PLAN.md) records validation and migration details. Live external service
 contracts remain unverified beyond stubs and disposable repositories.
 
 #### P3.3.1 — Migrate private overlay providers and CWF hook ([DEV-69](https://linear.app/psols/issue/DEV-69)) — Done
@@ -839,7 +843,7 @@ contracts remain unverified beyond stubs and disposable repositories.
 - A new macOS host and a new Ubuntu host come up from zero with `install.sh` and `marksharc bootstrap`.
 - `marksharc update` replaces `do_updates.sh` on the Mac and sol.
 
-The [task plan](DEV-52-PLAN.md) records the framework and overlay verification. The personal
+The [task plan](archive/DEV-52-PLAN.md) records the framework and overlay verification. The personal
 bundles and legacy entry points live in `mark-desktop-files`. The overlay cutover follows the
 framework delivery, and [DEV-59](https://linear.app/psols/issue/DEV-59) removes the retired script paths.
 
@@ -878,7 +882,7 @@ Live package provisioning and the updater cutover on the Mac and sol remain unve
 
 **Notes:** Session attach shims depend on P3.3; if P3.3 has not landed, keep the generated functions and convert later.
 
-Task plan and provider research are in [DEV-53-PLAN.md](DEV-53-PLAN.md) and [Mux adapters](../docs/MUX-ADAPTERS.md).
+Task plan and provider research are in [DEV-53-PLAN.md](archive/DEV-53-PLAN.md) and [Mux adapters](../docs/MUX-ADAPTERS.md).
 
 #### P3.6 — Interactive upgrades ([DEV-54](https://linear.app/psols/issue/DEV-54)) — Done
 
@@ -906,7 +910,7 @@ Task plan and provider research are in [DEV-53-PLAN.md](DEV-53-PLAN.md) and [Mux
 - Enabled on the Mac and sol.
 - The startup budget is still met.
 
-**Outcome:** The `zsh-autosuggestions` (95, atuin-aware) and `zsh-syntax-highlighting` (99, last) plugin modules load through a core `_ms_plugins_load` helper; the ps helpers select with ps and draw with procs; the `theme` module sets cached vivid `LS_COLORS`, bat as man pager, an opt-in delta include and fzf defaults and previews in zsh and fish; `prompt-starship.config` selects a file or the bundled `rich` preset. All are enabled by default. Live on sol, startup rose about 33 ms, to a 302–353 ms warm doctor reading against the 500 ms budget. The [task plan](DEV-54-PLAN.md) records the decisions and checks.
+**Outcome:** The `zsh-autosuggestions` (95, atuin-aware) and `zsh-syntax-highlighting` (99, last) plugin modules load through a core `_ms_plugins_load` helper; the ps helpers select with ps and draw with procs; the `theme` module sets cached vivid `LS_COLORS`, bat as man pager, an opt-in delta include and fzf defaults and previews in zsh and fish; `prompt-starship.config` selects a file or the bundled `rich` preset. All are enabled by default. Live on sol, startup rose about 33 ms, to a 302–353 ms warm doctor reading against the 500 ms budget. The [task plan](archive/DEV-54-PLAN.md) records the decisions and checks.
 
 #### P3.7 — Carapace opt-in module and evaluation ([DEV-55](https://linear.app/psols/issue/DEV-55)) — Done
 
@@ -931,7 +935,7 @@ Task plan and provider research are in [DEV-53-PLAN.md](DEV-53-PLAN.md) and [Mux
 - The module is created and in use.
 - [DEV-73](https://linear.app/psols/issue/DEV-73) records the Carapace evaluation focus areas and user choices (retrospective evaluation moved from [DEV-55](https://linear.app/psols/issue/DEV-55) to [DEV-73](https://linear.app/psols/issue/DEV-73)).
 
-**Outcome:** Added `modules/completion-carapace` (order 72, zsh-only, opt-in via `completion-carapace.enable` or explicit `module completion-carapace`) with `bridges` (default `zsh,fish,bash`), `excludes`, and `allow_fzf_tab` options, cached `carapace _carapace zsh` initialization, mutual exclusion with `completion-fzf-tab` (falling back silently to fzf-tab when `carapace` is missing), session switching via `completion-ui` / `MARKSHARC_COMPLETION_UI` suggesting `exec zsh -l`, `doctor` diagnostics, and `package brew carapace`. Evaluation focus areas were added to [DEV-73](https://linear.app/psols/issue/DEV-73). See [DEV-55-PLAN.md](DEV-55-PLAN.md).
+**Outcome:** Added `modules/completion-carapace` (order 72, zsh-only, opt-in via `completion-carapace.enable` or explicit `module completion-carapace`) with `bridges` (default `zsh,fish,bash`), `excludes`, and `allow_fzf_tab` options, cached `carapace _carapace zsh` initialization, mutual exclusion with `completion-fzf-tab` (falling back silently to fzf-tab when `carapace` is missing), session switching via `completion-ui` / `MARKSHARC_COMPLETION_UI` suggesting `exec zsh -l`, `doctor` diagnostics, and `package brew carapace`. Evaluation focus areas were added to [DEV-73](https://linear.app/psols/issue/DEV-73). See [DEV-55-PLAN.md](archive/DEV-55-PLAN.md).
 
 #### P3.8 — Push sync: poll-pull timer and ssh fan-out ([DEV-56](https://linear.app/psols/issue/DEV-56)) — Done
 
@@ -959,7 +963,7 @@ Task plan and provider research are in [DEV-53-PLAN.md](DEV-53-PLAN.md) and [Mux
 - A commit pushed from the Mac reaches sol within the timer interval with no action.
 - `marksharc push` updates every reachable regular host.
 
-**Outcome:** Implemented in [DEV-56](https://linear.app/psols/issue/DEV-56) (task plan [DEV-56-PLAN.md](DEV-56-PLAN.md)): `marksharc update` adds `-y`/`--yes` (passed only to commands that accept it, never `brew upgrade`) and `--system` (Linux `apt`/`dnf`/`yum` via `sudo`, no-op on macOS); `marksharc sync` adds `--auto` (quiet, flock-locked, logged to state dir, skips dirty trees), `--update [--system] [-y]`, and `timer on|off|status` (launchd plist on macOS, systemd user units on Linux, rejecting `--update`/`--system`); the overlay gains `hosts.conf` with `marksharc hosts populate` (`gum`/`fzf` picker over `~/.ssh/config` and `hc machine ls --json`); and `marksharc push` fans out `marksharc sync [--update] [--system] [-y]` over SSH in parallel with per-host timeouts, regex host matching, and a result table. Live Mac-to-sol timer and SSH push runs remain manual acceptance steps after merge.
+**Outcome:** Implemented in [DEV-56](https://linear.app/psols/issue/DEV-56) (task plan [DEV-56-PLAN.md](archive/DEV-56-PLAN.md)): `marksharc update` adds `-y`/`--yes` (passed only to commands that accept it, never `brew upgrade`) and `--system` (Linux `apt`/`dnf`/`yum` via `sudo`, no-op on macOS); `marksharc sync` adds `--auto` (quiet, flock-locked, logged to state dir, skips dirty trees), `--update [--system] [-y]`, and `timer on|off|status` (launchd plist on macOS, systemd user units on Linux, rejecting `--update`/`--system`); the overlay gains `hosts.conf` with `marksharc hosts populate` (`gum`/`fzf` picker over `~/.ssh/config` and `hc machine ls --json`); and `marksharc push` fans out `marksharc sync [--update] [--system] [-y]` over SSH in parallel with per-host timeouts, regex host matching, and a result table. Live Mac-to-sol timer and SSH push runs remain manual acceptance steps after merge.
 
 #### P3.9 — Launch commands ([DEV-78](https://linear.app/psols/issue/DEV-78), [DEV-79](https://linear.app/psols/issue/DEV-79), [DEV-74](https://linear.app/psols/issue/DEV-74), [DEV-75](https://linear.app/psols/issue/DEV-75), [DEV-76](https://linear.app/psols/issue/DEV-76)) — Done
 
@@ -997,7 +1001,7 @@ Scope, tests, and done-when for each entry are in [LAUNCH-PLAN.md](LAUNCH-PLAN.m
 - **Repo:** marksharc
 - **Estimate:** 5
 - **Depends on:** P3.1 ([DEV-49](https://linear.app/psols/issue/DEV-49))
-- **Task plan:** [DEV-57-PLAN.md](DEV-57-PLAN.md)
+- **Task plan:** [DEV-57-PLAN.md](archive/DEV-57-PLAN.md)
 
 **Goal:** Give fish the same foundation as zsh.
 
@@ -1053,7 +1057,7 @@ Native fish module migration and legacy config retirement remain in P4.2.
 - Fish is usable for a normal working day on the Mac and sol.
 
 **Outcome:** Implemented in [PR #13](https://github.com/markfrommn/marksharc/pull/13); task plan
-[DEV-58-PLAN.md](DEV-58-PLAN.md). [docs/fish.md](../docs/fish.md) holds the parity table and the
+[DEV-58-PLAN.md](archive/DEV-58-PLAN.md). [docs/fish.md](../docs/fish.md) holds the parity table and the
 retirement steps. The hosted macOS and Ubuntu checks pass, including the fishtape units. Daily use
 on the Mac and sol is a manual acceptance step after merge.
 
@@ -1071,18 +1075,20 @@ on the Mac and sol is a manual acceptance step after merge.
 
 - Delete `config/zsh`, `config/fish`, `tests/shell`, the migrated shell docs, `etc/zsh*`, the old bash and sh startup files, `bin/do_updates.sh`, and the migrated bootstrap scripts.
 - Decide the csh files (`.cshrc`, `.login`, `usr/local/etc/csh.*`, `etc/csh.cshrc.user`): delete unless a host still uses csh.
-- Rebuild the `mdflinks*.tar` bundles without shell entries. Update `homefiles.lst`, the Makefile, and the README.
+- Update `homefiles.lst`, the Makefile, and the README. The `mdflinks*.tar` bundles need no rebuild: PSOLS-46 replaced them with the overlay's `mdf` module.
+- Bring `docs/marksharc-overlay.md` in line with the shipped layout.
 - Keep the `marksharc/` overlay.
 
 **Tests**
 
 - A check that no shell startup code remains outside `marksharc/`.
+- A fresh-host check in a disposable home that exercises the retained overlay, including a host override and a private module.
 
 **Done when**
 
 - A fresh host is set up with `mark-desktop-files` plus `marksharc` and nothing else.
 
-#### W1 — Test doctor against a real compinit prompt ([DEV-67](https://linear.app/psols/issue/DEV-67)) — Backlog
+#### W1 — Test doctor against a real compinit prompt ([DEV-67](https://linear.app/psols/issue/DEV-67)) — Done
 
 - **Repo:** marksharc
 - **Related:** P2.6 ([DEV-46](https://linear.app/psols/issue/DEV-46)), W2 ([DEV-66](https://linear.app/psols/issue/DEV-66))
@@ -1099,7 +1105,9 @@ on the Mac and sol is a manual acceptance step after merge.
 
 - A spec exercises a real `compinit` insecure-directory prompt on macOS and Linux, and doctor's report names the blocked prompt.
 
-#### W2 — Eliminate 5 s Linux startup timeouts in doctor specs ([DEV-66](https://linear.app/psols/issue/DEV-66)) — Backlog
+**Outcome:** Delivered in [PR #37](https://github.com/markfrommn/marksharc/pull/37). `doctor` quotes a blocked `compinit` or `zsh-newuser-install` prompt after 250 ms without further output and terminates the blocked shell. Specs use a real insecure-directory prompt and a real new-user menu. The plain startup-failure case keeps its `skip_global_compinit` guard, so host directory permissions cannot change what it tests.
+
+#### W2 — Eliminate 5 s Linux startup timeouts in doctor specs ([DEV-66](https://linear.app/psols/issue/DEV-66)) — Done
 
 - **Repo:** marksharc
 - **Related:** P2.6 ([DEV-46](https://linear.app/psols/issue/DEV-46)), W1 ([DEV-67](https://linear.app/psols/issue/DEV-67))
@@ -1114,7 +1122,9 @@ on the Mac and sol is a manual acceptance step after merge.
 
 - No doctor spec waits for the startup timeout unless it is testing the timeout; Linux and macOS runtimes are comparable.
 
-#### W3 — User experience retrospective ([DEV-73](https://linear.app/psols/issue/DEV-73)) — Backlog
+**Outcome:** Delivered in [PR #42](https://github.com/markfrommn/marksharc/pull/42). A shared minimal `.zshenv` fixture keeps bare `ZDOTDIR` cases from reaching the new-user menu or the global `compinit`; the real prompt and timeout examples stay in the suite.
+
+#### WX — User experience retrospective ([DEV-73](https://linear.app/psols/issue/DEV-73)) — Backlog
 
 - **Repo:** marksharc
 - **Estimate:** 3
@@ -1126,13 +1136,15 @@ on the Mac and sol is a manual acceptance step after merge.
 **Scope**
 
 - Evaluate Carapace vs `completion-fzf-tab` as default UI, default `bridges` (`zsh,fish,bash` vs narrowing/adding `inshellisense`), recommended `excludes`, `allow_fzf_tab` combined mode, menu styling, and startup/tab latency.
+- Confirm with real tools the three checks carried from [DEV-47](https://linear.app/psols/issue/DEV-47), on the Mac and a Linux host: nvm switching and download in fish; `cwf-new` sessions and Herdr titles; forwarded SSH agent repair after a tmux reattach.
 - Record recommendations per shell in `docs/marksharc-evaluation.md`.
+- Spec and plan retirement is not part of this entry; WZ tracks it ([DEV-88](https://linear.app/psols/issue/DEV-88)).
 
 **Done when**
 
 - Retrospective review and interview are complete and `docs/marksharc-evaluation.md` records per-shell recommendations.
 
-#### W3 Bug — pager module overwrites MANPATH ([DEV-70](https://linear.app/psols/issue/DEV-70)) — Backlog
+#### W3 — pager module overwrites MANPATH ([DEV-70](https://linear.app/psols/issue/DEV-70)) — Done
 
 - **Repo:** marksharc
 - **Found in:** P4.2 ([DEV-58](https://linear.app/psols/issue/DEV-58))
@@ -1147,6 +1159,80 @@ on the Mac and sol is a manual acceptance step after merge.
 **Done when**
 
 - With `brew` enabled, `man` finds Homebrew and PATH-derived man pages in zsh and Fish, and both shells produce the same `MANPATH`.
+
+**Outcome:** Delivered in [PR #38](https://github.com/markfrommn/marksharc/pull/38) for zsh, fish and Bash, which carried the same overwrite. Earlier entries stay first, each appears once, and one empty entry ends the list so `man` keeps its default and PATH-derived search.
+
+#### WZ — Spec closeout ([DEV-88](https://linear.app/psols/issue/DEV-88)) — Backlog
+
+- **Repo:** marksharc
+- **Depends on:** P2.4 ([DEV-44](https://linear.app/psols/issue/DEV-44)), P2.4.1 ([DEV-71](https://linear.app/psols/issue/DEV-71))
+
+**Goal:** Retire the build-time plan and leave `specs/` with durable documents only.
+
+**Scope**
+
+- Create a generic `SPEC.md` that points to `docs/`, and a generic `PLAN.md` that names the Linear project as the authority for open work.
+- Move `MARKSHARC-PLAN.md` and `MARKSHARC-SPEC.md` to `specs/archive/` and mark references to them as historical.
+- Move any remaining per-issue plans to `specs/archive/`. All plans for finished issues are already there.
+
+**Done when**
+
+- `specs/` holds only `PLAN.md`, `SPEC.md`, the agent guide if it belongs there, and other durable specs.
+
+#### gwt-clean: the FORCE override ([DEV-89](https://linear.app/psols/issue/DEV-89)) — Backlog
+
+- **Repo:** marksharc
+- **Found in:** P2.7 ([DEV-47](https://linear.app/psols/issue/DEV-47))
+
+**Goal:** Remove the undocumented `FORCE` environment variable from `gwt-clean`, or make it a documented, tested flag. The choice is open.
+
+**Scope**
+
+- With `FORCE` set, an unmerged branch loses its worktree and a dirty base repository is accepted. The two worktree bypasses have no effect, because a later recheck refuses.
+- Correct the two swapped messages for a failed `git status` and a dirty worktree.
+
+**Done when**
+
+- The override is gone, or documented and covered in `modules/git-worktree/tests/cleanup_spec.sh`; nothing is destroyed before every check has passed.
+
+#### git-managed and git-unmanaged ignore a helper failure ([DEV-90](https://linear.app/psols/issue/DEV-90)) — Backlog
+
+- **Repo:** marksharc
+- **Found in:** P2.7 ([DEV-47](https://linear.app/psols/issue/DEV-47))
+
+**Goal:** Make the zsh functions return the helper's failure status, as the Bash and fish versions do.
+
+**Done when**
+
+- A spec covers the failure case, such as running outside a repository, in all three shells.
+
+#### launch-repo --base-only under Carapace and dash ([DEV-95](https://linear.app/psols/issue/DEV-95)) — Backlog
+
+- **Repo:** marksharc
+- **Related:** L8.3 ([DEV-87](https://linear.app/psols/issue/DEV-87))
+
+**Goal:** Offer base repositories only for `launch-repo --base-only` when Carapace runs the helper through dash.
+
+**Scope**
+
+- Carapace passes the flag as `C_FLAG_BASE-ONLY`. dash drops that name before `core/cli/complete` can translate it, so the rendered YAML has to carry the flag another way.
+- CI skips the real-Carapace example on both platforms; run it on a host where `/bin/sh` is dash.
+
+**Done when**
+
+- The example at `tests/spec/contract/carapace_completions_spec.sh:548` passes with dash and with bash as `/bin/sh`, and one CI job runs it.
+
+#### Overlay: fish and Bash halves for convoy, site-bac and envman ([DEV-91](https://linear.app/psols/issue/DEV-91)) — Backlog
+
+- **Repo:** mark-desktop-files
+- **Found in:** P2.7 ([DEV-47](https://linear.app/psols/issue/DEV-47))
+- **Related:** WY ([DEV-59](https://linear.app/psols/issue/DEV-59))
+
+**Goal:** Close the remaining zsh-only gaps in the private overlay.
+
+**Done when**
+
+- Each of the three is ported, or recorded as zsh-only on purpose.
 
 ### Phase 5: Later
 
@@ -1186,16 +1272,16 @@ on the Mac and sol is a manual acceptance step after merge.
 - Reuse shared executables and starship/Atuin/zoxide/fzf/Carapace integrations; native
   wrappers and hooks supply caller/editor behavior. Optional recommended ble.sh >= 0.4
   supplies suggestions, highlighting and completion menus; Readline gaps are explicit.
-- [DEV-61](https://linear.app/psols/issue/DEV-61) published the approved design/docs plus the Fish test-runner isolation fix ([PR #29](https://github.com/markfrommn/marksharc/pull/29), [DEV-61-PLAN.md](DEV-61-PLAN.md)); [DEV-80](https://linear.app/psols/issue/DEV-80)–[DEV-83](https://linear.app/psols/issue/DEV-83) delivered and verified the full interactive runtime ([PR #30](https://github.com/markfrommn/marksharc/pull/30)–[PR #33](https://github.com/markfrommn/marksharc/pull/33)).
+- [DEV-61](https://linear.app/psols/issue/DEV-61) published the approved design/docs plus the Fish test-runner isolation fix ([PR #29](https://github.com/markfrommn/marksharc/pull/29), [DEV-61-PLAN.md](archive/DEV-61-PLAN.md)); [DEV-80](https://linear.app/psols/issue/DEV-80)–[DEV-83](https://linear.app/psols/issue/DEV-83) delivered and verified the full interactive runtime ([PR #30](https://github.com/markfrommn/marksharc/pull/30)–[PR #33](https://github.com/markfrommn/marksharc/pull/33)).
 
 ##### L2 implementation boundaries (all Done)
 
 | Entry | Issue                                                                                  | Status                                                           | Scope                                                                                                               | Estimate | Depends on                                                                                                                                                                                         |
 | ----- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| L2.1  | [DEV-80](https://linear.app/psols/issue/DEV-80), [implementation plan](DEV-80-PLAN.md) | Done ([PR #30](https://github.com/markfrommn/marksharc/pull/30)) | Runtime, rendered init/aliases/options, cache, hooks, reload, directive applier and six caller-state wrappers       | 5        | [DEV-61](https://linear.app/psols/issue/DEV-61), [DEV-50](https://linear.app/psols/issue/DEV-50), [DEV-68](https://linear.app/psols/issue/DEV-68), [DEV-51](https://linear.app/psols/issue/DEV-51) |
-| L2.2  | [DEV-81](https://linear.app/psols/issue/DEV-81), [implementation plan](DEV-81-PLAN.md) | Done ([PR #31](https://github.com/markfrommn/marksharc/pull/31)) | Starship, Atuin/native history, zoxide, direnv, mise and legacy manager adapters                                    | 5        | [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-72](https://linear.app/psols/issue/DEV-72)                                                                                                   |
-| L2.3  | [DEV-82](https://linear.app/psols/issue/DEV-82), [implementation plan](DEV-82-PLAN.md) | Done ([PR #32](https://github.com/markfrommn/marksharc/pull/32)) | Navigation and native public modules; titles/mux/ssh/X11; workflow/launch; notification and greeting                | 5        | [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-76](https://linear.app/psols/issue/DEV-76)                                                                                                   |
-| L2.4  | [DEV-83](https://linear.app/psols/issue/DEV-83), [implementation plan](DEV-83-PLAN.md) | Done ([PR #33](https://github.com/markfrommn/marksharc/pull/33)) | Completion, ble.sh/fzf integration, explicit interpreter CI matrix, doctor/user docs and final real-tool acceptance | 5        | [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-81](https://linear.app/psols/issue/DEV-81), [DEV-82](https://linear.app/psols/issue/DEV-82), [DEV-55](https://linear.app/psols/issue/DEV-55) |
+| L2.1  | [DEV-80](https://linear.app/psols/issue/DEV-80), [implementation plan](archive/DEV-80-PLAN.md) | Done ([PR #30](https://github.com/markfrommn/marksharc/pull/30)) | Runtime, rendered init/aliases/options, cache, hooks, reload, directive applier and six caller-state wrappers       | 5        | [DEV-61](https://linear.app/psols/issue/DEV-61), [DEV-50](https://linear.app/psols/issue/DEV-50), [DEV-68](https://linear.app/psols/issue/DEV-68), [DEV-51](https://linear.app/psols/issue/DEV-51) |
+| L2.2  | [DEV-81](https://linear.app/psols/issue/DEV-81), [implementation plan](archive/DEV-81-PLAN.md) | Done ([PR #31](https://github.com/markfrommn/marksharc/pull/31)) | Starship, Atuin/native history, zoxide, direnv, mise and legacy manager adapters                                    | 5        | [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-72](https://linear.app/psols/issue/DEV-72)                                                                                                   |
+| L2.3  | [DEV-82](https://linear.app/psols/issue/DEV-82), [implementation plan](archive/DEV-82-PLAN.md) | Done ([PR #32](https://github.com/markfrommn/marksharc/pull/32)) | Navigation and native public modules; titles/mux/ssh/X11; workflow/launch; notification and greeting                | 5        | [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-76](https://linear.app/psols/issue/DEV-76)                                                                                                   |
+| L2.4  | [DEV-83](https://linear.app/psols/issue/DEV-83), [implementation plan](archive/DEV-83-PLAN.md) | Done ([PR #33](https://github.com/markfrommn/marksharc/pull/33)) | Completion, ble.sh/fzf integration, explicit interpreter CI matrix, doctor/user docs and final real-tool acceptance | 5        | [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-81](https://linear.app/psols/issue/DEV-81), [DEV-82](https://linear.app/psols/issue/DEV-82), [DEV-55](https://linear.app/psols/issue/DEV-55) |
 
 #### L3 — Trial mise for version management ([DEV-62](https://linear.app/psols/issue/DEV-62)) — Done
 
@@ -1220,7 +1306,7 @@ on the Mac and sol is a manual acceptance step after merge.
 
 - A written decision; follow-up issues if the answer is yes.
 
-**Outcome:** Yes, as an opt-in module. Evidence and decision in [DEV-62-PLAN.md](DEV-62-PLAN.md): nvm and gvm cost about 3.5 ms at startup but about 1.9 s per `cd` into a `.nvmrc` directory; mise's hook costs about 30 ms and a shim about 27 ms per call. Operator decisions: approach A (a `mise` module owns the tools named in `mise.tools`, and the legacy modules stand aside per tool, with automatic fallback), shims for agent and batch shells, tools node, go, python, and ruby. Follow-up: L6.
+**Outcome:** Yes, as an opt-in module. Evidence and decision in [DEV-62-PLAN.md](archive/DEV-62-PLAN.md): nvm and gvm cost about 3.5 ms at startup but about 1.9 s per `cd` into a `.nvmrc` directory; mise's hook costs about 30 ms and a shim about 27 ms per call. Operator decisions: approach A (a `mise` module owns the tools named in `mise.tools`, and the legacy modules stand aside per tool, with automatic fallback), shims for agent and batch shells, tools node, go, python, and ruby. Follow-up: L6.
 
 #### L6 — Opt-in mise module ([DEV-72](https://linear.app/psols/issue/DEV-72)) — Done
 
@@ -1248,7 +1334,7 @@ on the Mac and sol is a manual acceptance step after merge.
 
 - On sol, an agent shell in a `.nvmrc` worktree gets that Node; the default Go beats Homebrew's `go` in every session class; doctor is clean; removing the option restores nvm, gvm, and pyenv.
 
-**Outcome:** Implemented in the `mise` module with per-tool ownership, safe exports, manager-tier shims, cached activation with path-independent cache keys, directory-change-only hooks, compatibility functions, full reload/deactivation cleanup, and native zsh, fish, and Bash behavior. Legacy managers stand aside only for owned tools and return on empty tools or missing mise. Doctor, installer, package, update, migration, and fish plugin integration are included. The [task plan](DEV-72-PLAN.md) records the behavior specs and live acceptance. `tests/check` passed with 486 zsh, 68 contract, 57 install, and 35 repository examples plus 582 fish assertions; the install E2E passed. Live zsh and fish checks selected the worktree Node and mise Go, restored legacy paths on fallback, and completed doctor with 0 issues and startup at 151.6 ms against the 500 ms budget.
+**Outcome:** Implemented in the `mise` module with per-tool ownership, safe exports, manager-tier shims, cached activation with path-independent cache keys, directory-change-only hooks, compatibility functions, full reload/deactivation cleanup, and native zsh, fish, and Bash behavior. Legacy managers stand aside only for owned tools and return on empty tools or missing mise. Doctor, installer, package, update, migration, and fish plugin integration are included. The [task plan](archive/DEV-72-PLAN.md) records the behavior specs and live acceptance. `tests/check` passed with 486 zsh, 68 contract, 57 install, and 35 repository examples plus 582 fish assertions; the install E2E passed. Live zsh and fish checks selected the worktree Node and mise Go, restored legacy paths on fallback, and completed doctor with 0 issues and startup at 151.6 ms against the 500 ms budget.
 
 #### L4 — Coexist install mode ([DEV-63](https://linear.app/psols/issue/DEV-63)) — Done
 
@@ -1272,13 +1358,13 @@ on the Mac and sol is a manual acceptance step after merge.
 
 **Outcome:** Completed in [PR #35](https://github.com/markfrommn/marksharc/pull/35) and marked Done in Linear.
 
-#### L5 — Generic agent instructions for the public repo ([DEV-64](https://linear.app/psols/issue/DEV-64)) — In Review
+#### L5 — Generic agent instructions for the public repo ([DEV-64](https://linear.app/psols/issue/DEV-64)) — Done
 
 - **Repo:** marksharc
 - **Estimate:** 1
-- **Depends on:** P2.7 ([DEV-47](https://linear.app/psols/issue/DEV-47)), P3.12 ([DEV-77](https://linear.app/psols/issue/DEV-77)), W3 ([DEV-73](https://linear.app/psols/issue/DEV-73))
+- **Depends on:** P2.7 ([DEV-47](https://linear.app/psols/issue/DEV-47)), P3.12 ([DEV-77](https://linear.app/psols/issue/DEV-77)), WX ([DEV-73](https://linear.app/psols/issue/DEV-73))
 - **Linear milestone:** `6. Cleanup/Wrapup`
-- **Task plan:** [DEV-64-PLAN.md](DEV-64-PLAN.md)
+- **Task plan:** [DEV-64-PLAN.md](archive/DEV-64-PLAN.md)
 
 **Goal:** Offer a provider-neutral `AGENTS.md` without committing personal agent configuration while keeping a cwf phase/phase-lite workflow swappable.
 
@@ -1297,7 +1383,9 @@ on the Mac and sol is a manual acceptance step after merge.
 - The file exists and the ignore rule still keeps personal agent config out.
 - Switching profiles leaves `git status` empty and gives `git add -A` and `git add -u` nothing to stage.
 
-#### L8 — Declarative completions for marksharc, launch, and cwf-new ([DEV-84](https://linear.app/psols/issue/DEV-84)) — In Progress
+**Outcome:** Delivered in [PR #45](https://github.com/markfrommn/marksharc/pull/45), ahead of the retrospective that it was planned to follow.
+
+#### L8 — Declarative completions for marksharc, launch, and cwf-new ([DEV-84](https://linear.app/psols/issue/DEV-84)) — Done
 
 - **Repo:** marksharc
 - **Estimate:** 3 (design) + 9 across three implementation PRs
@@ -1308,7 +1396,7 @@ on the Mac and sol is a manual acceptance step after merge.
 **Scope**
 
 - [COMPLETION-SPEC.md](COMPLETION-SPEC.md) defines the closed `.comp` line-directive vocabulary, the offline `core/cli/complete` dynamic candidate helper, four-target rendering (`zsh`, `Bash 4.4+`, `Fish`, `Carapace 1.8.5 YAML`), managed Carapace spec symlinks, cache invalidation, precedence, `doctor` diagnostics, and `uninstall` cleanup.
-- [COMPLETION-PLAN.md](COMPLETION-PLAN.md) scopes three sequential implementation PRs ([DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87)). [DEV-84](https://linear.app/psols/issue/DEV-84) delivers the approved design, spec/plan updates, and Linear decomposition; runtime implementation belongs to [DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87).
+- [COMPLETION-PLAN.md](COMPLETION-PLAN.md) scopes three sequential implementation PRs ([DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87)). [DEV-84](https://linear.app/psols/issue/DEV-84) delivered the approved design, spec/plan updates, and Linear decomposition; the runtime came with [DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87).
 
 **Tests**
 
@@ -1319,13 +1407,15 @@ on the Mac and sol is a manual acceptance step after merge.
 
 - [COMPLETION-SPEC.md](COMPLETION-SPEC.md) and [COMPLETION-PLAN.md](COMPLETION-PLAN.md) are published, [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md) and this plan are updated, and [DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87) are created with dependency edges. Runtime completion parity is accepted across [DEV-85](https://linear.app/psols/issue/DEV-85)–[DEV-87](https://linear.app/psols/issue/DEV-87).
 
-##### L8 implementation boundaries
+**Outcome:** Delivered in [PR #36](https://github.com/markfrommn/marksharc/pull/36) (design), [PR #39](https://github.com/markfrommn/marksharc/pull/39), [PR #40](https://github.com/markfrommn/marksharc/pull/40) and [PR #41](https://github.com/markfrommn/marksharc/pull/41). One `.comp` spec per command now renders native zsh, Bash 4.4+ and fish completions and the Carapace specs; the replaced hand-written files are gone.
+
+##### L8 implementation boundaries (all Done)
 
 | Entry | Issue                                           | Status | Scope                                                                                                                                                                                                                                      | Estimate | Depends on                                      |
 | ----- | ----------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ----------------------------------------------- |
-| L8.1  | [DEV-85](https://linear.app/psols/issue/DEV-85) | Todo   | Offline `core/cli/complete` candidate helper, `.comp` parser, four-target renderer (`render-completions.zsh`), `render`/`envid` integration, and unit/golden/syntax tests                                                                  | 3        | [DEV-84](https://linear.app/psols/issue/DEV-84) |
-| L8.2  | [DEV-86](https://linear.app/psols/issue/DEV-86) | Todo   | `.comp` specs for `marksharc`, `launch-session`, `launch-repo`, and `cwf-new`; native zsh/Bash/Fish runtime wiring (`core/bash/complete.bash`, Fish cache path); retire replaced hand-written files; cross-shell native & PTY parity tests | 3        | [DEV-85](https://linear.app/psols/issue/DEV-85) |
-| L8.3  | [DEV-87](https://linear.app/psols/issue/DEV-87) | Todo   | Managed Carapace spec symlinks, cache invalidation, zsh/Bash Carapace precedence, `doctor` & `uninstall` integration, Carapace end-to-end tests, and docs                                                                                  | 3        | [DEV-86](https://linear.app/psols/issue/DEV-86) |
+| L8.1  | [DEV-85](https://linear.app/psols/issue/DEV-85) | Done ([PR #39](https://github.com/markfrommn/marksharc/pull/39)) | Offline `core/cli/complete` candidate helper, `.comp` parser, four-target renderer (`render-completions.zsh`), `render`/`envid` integration, and unit/golden/syntax tests                                                                  | 3        | [DEV-84](https://linear.app/psols/issue/DEV-84) |
+| L8.2  | [DEV-86](https://linear.app/psols/issue/DEV-86) | Done ([PR #40](https://github.com/markfrommn/marksharc/pull/40)) | `.comp` specs for `marksharc`, `launch-session`, `launch-repo`, and `cwf-new`; native zsh/Bash/Fish runtime wiring (`core/bash/complete.bash`, Fish cache path); retire replaced hand-written files; cross-shell native & PTY parity tests | 3        | [DEV-85](https://linear.app/psols/issue/DEV-85) |
+| L8.3  | [DEV-87](https://linear.app/psols/issue/DEV-87) | Done ([PR #41](https://github.com/markfrommn/marksharc/pull/41)) | Managed Carapace spec symlinks, cache invalidation, zsh/Bash Carapace precedence, `doctor` & `uninstall` integration, Carapace end-to-end tests, and docs                                                                                  | 3        | [DEV-86](https://linear.app/psols/issue/DEV-86) |
 
 #### L9 — Migrate legacy history import tool and specs ([DEV-65](https://linear.app/psols/issue/DEV-65)) — Done
 
@@ -1358,23 +1448,24 @@ on the Mac and sol is a manual acceptance step after merge.
 | 4.4 Planned abandonment                             | [DEV-34](https://linear.app/psols/issue/DEV-34), [DEV-35](https://linear.app/psols/issue/DEV-35), [DEV-36](https://linear.app/psols/issue/DEV-36) (Done); [DEV-59](https://linear.app/psols/issue/DEV-59) (Backlog)                                                                                                                                                                                                                                     |
 | 6.1–6.3 Layers, repo layout, overlay                | [DEV-40](https://linear.app/psols/issue/DEV-40), [DEV-41](https://linear.app/psols/issue/DEV-41), [DEV-42](https://linear.app/psols/issue/DEV-42) (Done)                                                                                                                                                                                                                                                                                                |
 | 6.4 Module contract                                 | [DEV-37](https://linear.app/psols/issue/DEV-37), [DEV-38](https://linear.app/psols/issue/DEV-38), [DEV-39](https://linear.app/psols/issue/DEV-39) (Done)                                                                                                                                                                                                                                                                                                |
-| 6.5 Directive vocabulary                            | [DEV-37](https://linear.app/psols/issue/DEV-37) (metadata), [DEV-49](https://linear.app/psols/issue/DEV-49) (env, path, alias, completion), [DEV-52](https://linear.app/psols/issue/DEV-52) (package, update, installer) (Done)                                                                                                                                                                                                                         |
+| 6.5 Directive vocabulary                            | [DEV-37](https://linear.app/psols/issue/DEV-37) (metadata), [DEV-49](https://linear.app/psols/issue/DEV-49) (env, path, alias, completion), [DEV-52](https://linear.app/psols/issue/DEV-52) (package, update, installer), PSOLS-46 (doctor) (Done)                                                                                                                                                                                                                         |
 | 6.6 Session classes and wiring                      | [DEV-37](https://linear.app/psols/issue/DEV-37) (zsh), [DEV-50](https://linear.app/psols/issue/DEV-50) (bash), [DEV-57](https://linear.app/psols/issue/DEV-57) (fish) (Done)                                                                                                                                                                                                                                                                            |
 | 6.7 PATH composition                                | [DEV-38](https://linear.app/psols/issue/DEV-38), [DEV-49](https://linear.app/psols/issue/DEV-49) (Done)                                                                                                                                                                                                                                                                                                                                                 |
 | 6.8 Plugins                                         | [DEV-35](https://linear.app/psols/issue/DEV-35) (zsh loader), [DEV-54](https://linear.app/psols/issue/DEV-54), [DEV-57](https://linear.app/psols/issue/DEV-57) (fish loader) (Done)                                                                                                                                                                                                                                                                     |
-| 6.9 Completion                                      | [DEV-35](https://linear.app/psols/issue/DEV-35), [DEV-38](https://linear.app/psols/issue/DEV-38), [DEV-49](https://linear.app/psols/issue/DEV-49), [DEV-55](https://linear.app/psols/issue/DEV-55) (Done); [DEV-84](https://linear.app/psols/issue/DEV-84) (In Progress), [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86), [DEV-87](https://linear.app/psols/issue/DEV-87) (Todo)                      |
+| 6.9 Completion                                      | [DEV-35](https://linear.app/psols/issue/DEV-35), [DEV-38](https://linear.app/psols/issue/DEV-38), [DEV-49](https://linear.app/psols/issue/DEV-49), [DEV-55](https://linear.app/psols/issue/DEV-55), [DEV-84](https://linear.app/psols/issue/DEV-84), [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86), [DEV-87](https://linear.app/psols/issue/DEV-87) (Done)                      |
 | 6.10 Caching, reload, verbosity                     | [DEV-37](https://linear.app/psols/issue/DEV-37), [DEV-44](https://linear.app/psols/issue/DEV-44) (Done)                                                                                                                                                                                                                                                                                                                                                 |
 | 6.11 Write-once commands and shims                  | [DEV-51](https://linear.app/psols/issue/DEV-51), [DEV-58](https://linear.app/psols/issue/DEV-58), [DEV-69](https://linear.app/psols/issue/DEV-69) (Done)                                                                                                                                                                                                                                                                                                |
 | 6.12 History                                        | [DEV-36](https://linear.app/psols/issue/DEV-36) (Done); [DEV-65](https://linear.app/psols/issue/DEV-65) (legacy import migration, Done)                                                                                                                                                                                                                                                                                                                 |
 | 6.13 Multiplexers                                   | [DEV-39](https://linear.app/psols/issue/DEV-39) (lift), [DEV-53](https://linear.app/psols/issue/DEV-53) (adapters) (Done)                                                                                                                                                                                                                                                                                                                               |
 | 6.14 Sync                                           | [DEV-45](https://linear.app/psols/issue/DEV-45), [DEV-56](https://linear.app/psols/issue/DEV-56) (Done)                                                                                                                                                                                                                                                                                                                                                 |
-| 6.15 Day 0 and Day 2                                | [DEV-44](https://linear.app/psols/issue/DEV-44), [DEV-71](https://linear.app/psols/issue/DEV-71), [DEV-45](https://linear.app/psols/issue/DEV-45), [DEV-52](https://linear.app/psols/issue/DEV-52), [DEV-68](https://linear.app/psols/issue/DEV-68), [DEV-63](https://linear.app/psols/issue/DEV-63) (Done); [DEV-66](https://linear.app/psols/issue/DEV-66), [DEV-67](https://linear.app/psols/issue/DEV-67) (doctor test hardening, Backlog)          |
+| 6.15 Day 0 and Day 2                                | [DEV-44](https://linear.app/psols/issue/DEV-44), [DEV-71](https://linear.app/psols/issue/DEV-71), [DEV-45](https://linear.app/psols/issue/DEV-45), [DEV-52](https://linear.app/psols/issue/DEV-52), [DEV-68](https://linear.app/psols/issue/DEV-68), [DEV-63](https://linear.app/psols/issue/DEV-63), [DEV-66](https://linear.app/psols/issue/DEV-66), [DEV-67](https://linear.app/psols/issue/DEV-67) (doctor test hardening), PSOLS-45 (`homebrew` installer) (Done)          |
 | 6.16 Interactive Bash; [BASH-SPEC.md](BASH-SPEC.md) | [DEV-61](https://linear.app/psols/issue/DEV-61) (design), [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-81](https://linear.app/psols/issue/DEV-81), [DEV-82](https://linear.app/psols/issue/DEV-82), [DEV-83](https://linear.app/psols/issue/DEV-83) (Done)                                                                                                                                                                                     |
-| 7 Module catalog                                    | [DEV-38](https://linear.app/psols/issue/DEV-38), [DEV-39](https://linear.app/psols/issue/DEV-39), [DEV-40](https://linear.app/psols/issue/DEV-40), [DEV-54](https://linear.app/psols/issue/DEV-54), [DEV-55](https://linear.app/psols/issue/DEV-55), [DEV-72](https://linear.app/psols/issue/DEV-72) (Done); [DEV-60](https://linear.app/psols/issue/DEV-60) (Deferred); [DEV-70](https://linear.app/psols/issue/DEV-70) (pager `MANPATH` bug, Backlog) |
+| 7 Module catalog                                    | [DEV-38](https://linear.app/psols/issue/DEV-38), [DEV-39](https://linear.app/psols/issue/DEV-39), [DEV-40](https://linear.app/psols/issue/DEV-40), [DEV-54](https://linear.app/psols/issue/DEV-54), [DEV-55](https://linear.app/psols/issue/DEV-55), [DEV-72](https://linear.app/psols/issue/DEV-72), [DEV-70](https://linear.app/psols/issue/DEV-70) (pager `MANPATH`) (Done); [DEV-60](https://linear.app/psols/issue/DEV-60) (Deferred); [DEV-89](https://linear.app/psols/issue/DEV-89), [DEV-90](https://linear.app/psols/issue/DEV-90) (`git-worktree` fixes, Backlog) |
 | 8 Testing and quality                               | Every PR; [DEV-41](https://linear.app/psols/issue/DEV-41) (CI), [DEV-48](https://linear.app/psols/issue/DEV-48) (inventory) (Done)                                                                                                                                                                                                                                                                                                                      |
 | [LAUNCH-SPEC.md](LAUNCH-SPEC.md)                    | [DEV-78](https://linear.app/psols/issue/DEV-78) (design), [DEV-79](https://linear.app/psols/issue/DEV-79), [DEV-74](https://linear.app/psols/issue/DEV-74), [DEV-75](https://linear.app/psols/issue/DEV-75), [DEV-76](https://linear.app/psols/issue/DEV-76) (Done); per section in [LAUNCH-PLAN.md](LAUNCH-PLAN.md)                                                                                                                                    |
-| [COMPLETION-SPEC.md](COMPLETION-SPEC.md)            | [DEV-84](https://linear.app/psols/issue/DEV-84) (design, In Progress), [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86), [DEV-87](https://linear.app/psols/issue/DEV-87) (Todo); per section in [COMPLETION-PLAN.md](COMPLETION-PLAN.md)                                                                                                                                                                |
+| [COMPLETION-SPEC.md](COMPLETION-SPEC.md)            | [DEV-84](https://linear.app/psols/issue/DEV-84) (design), [DEV-85](https://linear.app/psols/issue/DEV-85), [DEV-86](https://linear.app/psols/issue/DEV-86), [DEV-87](https://linear.app/psols/issue/DEV-87) (Done); [DEV-95](https://linear.app/psols/issue/DEV-95) (`--base-only` under dash, Backlog); per section in [COMPLETION-PLAN.md](COMPLETION-PLAN.md)                                                                                                                                                                |
 | 9 Migration map                                     | [DEV-42](https://linear.app/psols/issue/DEV-42), [DEV-43](https://linear.app/psols/issue/DEV-43), [DEV-46](https://linear.app/psols/issue/DEV-46) (Done); [DEV-59](https://linear.app/psols/issue/DEV-59) (Backlog)                                                                                                                                                                                                                                     |
-| 10 Design rules                                     | [DEV-47](https://linear.app/psols/issue/DEV-47) (In Progress)                                                                                                                                                                                                                                                                                                                                                                                               |
+| 10 Design rules                                     | [DEV-47](https://linear.app/psols/issue/DEV-47) (Done)                                                                                                                                                                                                                                                                                                                                                                                               |
+| 6.17 Agent instructions and AI profiles | [DEV-64](https://linear.app/psols/issue/DEV-64) (Done) |
 | 4.2 Interactive Bash extension                      | [DEV-61](https://linear.app/psols/issue/DEV-61) (design), [DEV-80](https://linear.app/psols/issue/DEV-80), [DEV-81](https://linear.app/psols/issue/DEV-81), [DEV-82](https://linear.app/psols/issue/DEV-82), [DEV-83](https://linear.app/psols/issue/DEV-83) (Done)                                                                                                                                                                                     |
-| 4.3 Maybe later                                     | [DEV-62](https://linear.app/psols/issue/DEV-62), [DEV-72](https://linear.app/psols/issue/DEV-72) (L6), [DEV-63](https://linear.app/psols/issue/DEV-63) (Done); [DEV-60](https://linear.app/psols/issue/DEV-60) (Deferred); [DEV-64](https://linear.app/psols/issue/DEV-64) (Backlog); the Go helper has no issue yet                                                                                                                                    |
+| 4.3 Maybe later                                     | [DEV-62](https://linear.app/psols/issue/DEV-62), [DEV-72](https://linear.app/psols/issue/DEV-72) (L6), [DEV-63](https://linear.app/psols/issue/DEV-63) (Done); [DEV-64](https://linear.app/psols/issue/DEV-64) (Done); [DEV-60](https://linear.app/psols/issue/DEV-60) (Deferred); the Go helper has no issue yet                                                                                                                                    |

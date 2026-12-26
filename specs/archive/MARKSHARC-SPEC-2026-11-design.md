@@ -12,7 +12,7 @@
 | Target repo             | `markfrommn/marksharc` (local checkout `/data/work/mark/marksharc`)                                                                                                                           |
 | Home                    | `marksharc/specs/` is the authoritative home; `mark-desktop-files/specs/` retains a historical copy                                                                                           |
 | Companion               | [MARKSHARC-PLAN.md](../MARKSHARC-PLAN.md)                                                                                                                                                        |
-| Interactive Bash        | [BASH-SPEC.md](../BASH-SPEC.md) covers the runtime, public modules, line editor and completion. [DEV-83](../DEV-83-PLAN.md) records final acceptance evidence.                                      |
+| Interactive Bash        | [BASH-SPEC.md](../BASH-SPEC.md) covers the runtime, public modules, line editor and completion. [DEV-83](DEV-83-PLAN.md) records final acceptance evidence.                                      |
 | Related                 | [LAUNCH-SPEC.md](../LAUNCH-SPEC.md) specifies the launch commands and extends sections 6.11, 6.13, and 7.1                                                                                       |
 | Declarative Completions | [COMPLETION-SPEC.md](../COMPLETION-SPEC.md) specifies the `.comp` format, `core/cli/complete`, four-target rendering, and Carapace spec wiring (L8: DEV-84 design, DEV-85–DEV-87 implementation) |
 
@@ -494,7 +494,7 @@ changes fetched by sync apply to the next invocation.
 The approved target is substantially equivalent public interactive behavior in Bash
 4.4+ on macOS and Linux. Bash 3.2 retains environment support. Older versions never
 automatically exec a newer shell, and `doctor` reports the interactive version
-requirement. [DEV-83](../DEV-83-PLAN.md) records the platform and startup measurements.
+requirement. [DEV-83](DEV-83-PLAN.md) records the platform and startup measurements.
 
 The complete behavior contract, module coverage, accepted gaps and acceptance matrix
 are in [BASH-SPEC.md](../BASH-SPEC.md). Its requirements include:

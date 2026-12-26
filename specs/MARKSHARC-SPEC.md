@@ -22,7 +22,7 @@ Section numbers are stable. Code comments and other documents cite them as "spec
 remaining numbers did not move.
 
 Read one page for the task in hand. Do not load `docs/` as a set, and do not read
-`specs/archive/` or the per-unit `specs/DEV-*-PLAN.md` files unless the task is about history.
+`specs/archive/`, which holds the finished per-unit plans, unless the task is about history.
 
 | Task | Read |
 | --- | --- |
@@ -118,7 +118,7 @@ modules/<name>/          public modules (6.4)
 templates/overlay/       skeleton copied to a new overlay
 tests/                   ShellSpec suites, fishtape units, lint, e2e scripts, support tools
 docs/                    user and developer documentation
-specs/                   this file, companion specs, the plan, per-unit plans, archive/
+specs/                   this file, companion specs, the plans, open per-unit plans, archive/ (finished plans, old design)
 memory/                  shared workflow memory index
 ai/                      agent guide, its template, the cwf extension and settings source (6.17)
 AGENTS.md, CLAUDE.md     links to ai/AGENTS.md
@@ -414,10 +414,10 @@ Everything is fast-forward only.
 | Command | Purpose |
 | --- | --- |
 | `install.sh` | Check for zsh and git, find or clone the framework, create or link the overlay, back up startup files and write the stubs, fetch plugin pins, then render. |
-| `marksharc bootstrap` | Install packages declared by enabled modules and overlay bundles. Homebrew through a temporary Brewfile; apt or dnf after confirmation. |
+| `marksharc bootstrap` | Install packages declared by enabled modules and overlay bundles. Homebrew through a temporary Brewfile; apt or dnf after confirmation. A missing Homebrew is skipped on Linux and an error on macOS. |
 | `marksharc update` | Sync repositories, refresh plugin pins, run module and overlay update steps, then render. Continues after a failed step and reports each result. |
-| `marksharc install <name>` | Run one registered installer script. |
-| `marksharc doctor` | Read-only health report: stubs and links, stale environment, missing commands for modules the overlay names, plugin clones, repository state, foreign dotfile lines, duplicate PATH entries, and interactive startup time against a budget. |
+| `marksharc install <name>` | Run one registered installer script, such as `homebrew`. `--list` and `--help` print the available installers. |
+| `marksharc doctor` | Read-only health report: stubs and links, stale environment, missing commands for modules the overlay names, plugin clones, repository state, foreign dotfile lines, duplicate PATH entries, interactive startup time against a budget, and the checks that modules and the overlay register with `doctor`. |
 | `marksharc module list\|enable\|disable` | Inspect and edit module selection in the overlay. |
 | `marksharc uninstall` | Restore the backed-up dotfiles and remove the stubs. `--purge` also removes cache, state and an installer-made clone. The overlay is never removed. |
 

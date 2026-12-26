@@ -1,6 +1,6 @@
 # DEV-81 Bash tool integrations implementation plan
 
-The approved [Bash specification](BASH-SPEC.md) defines this unit. Exercise
+The approved [Bash specification](../BASH-SPEC.md) defines this unit. Exercise
 the installed interactive entry point with Bash 4.4 and 5.x. Keep the
 environment entry point compatible with Bash 3.2.
 

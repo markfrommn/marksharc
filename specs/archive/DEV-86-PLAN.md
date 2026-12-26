@@ -1,7 +1,7 @@
 # DEV-86 Declarative completion specs for `marksharc`, `launch`, and `cwf-new`
 
-Deliver L8.2 from [COMPLETION-PLAN.md](COMPLETION-PLAN.md) under [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md)
-and [COMPLETION-SPEC.md](COMPLETION-SPEC.md) (sections 5.2, 5.3, 7, and 8).
+Deliver L8.2 from [COMPLETION-PLAN.md](../COMPLETION-PLAN.md) under [MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md)
+and [COMPLETION-SPEC.md](../COMPLETION-SPEC.md) (sections 5.2, 5.3, 7, and 8).
 
 ## Scope
 

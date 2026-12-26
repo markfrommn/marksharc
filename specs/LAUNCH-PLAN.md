@@ -1,6 +1,6 @@
 # MarkSharc Launch Plan
 
-> **For agentic workers:** this plan covers four pull requests, one per Linear issue. Before starting an entry, write its task-level plan to `specs/DEV-<id>-PLAN.md`, then implement task by task with a spec for every behaviour change.
+> **For agentic workers:** this plan covers four pull requests, one per Linear issue. All four are merged and Done; this page is the delivery record. The task-level plans are [DEV-79](archive/DEV-79-PLAN.md), [DEV-74](archive/DEV-74-PLAN.md), [DEV-75](archive/DEV-75-PLAN.md), [DEV-76](archive/DEV-76-PLAN.md).
 
 **Goal:** Open a terminal session on any host, in a directory, a repository, or a new `cwf` worktree, under whichever multiplexer is in use, and close it again when the work is merged.
 
@@ -8,7 +8,7 @@
 
 **Program plan:** [MARKSHARC-PLAN.md](MARKSHARC-PLAN.md) lists these entries as P3.9.0 to P3.9.4. Its global constraints apply to every entry here.
 
-**Tracking:** Linear project MarkSharc, milestone 3. Modernization.
+**Tracking:** Linear project MarkSharc, milestone 3. Modernization. Status on 2026-12-24: DEV-78 ([PR #24](https://github.com/markfrommn/marksharc/pull/24)), DEV-79 ([PR #25](https://github.com/markfrommn/marksharc/pull/25)), DEV-74 ([PR #26](https://github.com/markfrommn/marksharc/pull/26)), DEV-75 ([PR #27](https://github.com/markfrommn/marksharc/pull/27)) and DEV-76 ([PR #28](https://github.com/markfrommn/marksharc/pull/28)) are all **Done**.
 
 ## Outcome of the review (P3.9.0, DEV-78)
 

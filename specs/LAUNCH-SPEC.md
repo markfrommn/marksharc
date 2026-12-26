@@ -2,7 +2,7 @@
 
 |               |                                                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------------------------- |
-| Status        | Design approved 2026-11-25. DEV-79 implements the launch foundation.                                            |
+| Status        | Design approved 2026-11-25. Delivered in full by DEV-79, DEV-74, DEV-75 and DEV-76.                             |
 | Source issues | DEV-78 (this design), DEV-79, DEV-74, DEV-75, DEV-76 (Linear, project MarkSharc)                                |
 | Extends       | [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md) sections 6.11, 6.13, and 7.1. That document wins where the two disagree. |
 | Companion     | [LAUNCH-PLAN.md](LAUNCH-PLAN.md)                                                                                |
@@ -129,7 +129,7 @@ Herdr Core runs terminals and keeps them alive. The Herdr app shows them and arr
 
 ### 4.6 Live checks
 
-DEV-78 ran these on 2026-11-25 with the operator at the app window. The terminals, the probe core, and the tmux server they used were removed afterwards. DEV-79 runs the open ones and records the results here. A result that contradicts section 5 amends that section in the same pull request.
+DEV-78 ran these on 2026-11-25 with the operator at the app window. The terminals, the probe core, and the tmux server they used were removed afterwards. DEV-79 ran the open ones; the results are recorded here. V4 was not run because placement no longer needs it.
 
 | #   | Check                                                                                                                                  | Result                                                                                                                                                                                                                                                                       |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

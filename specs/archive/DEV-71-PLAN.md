@@ -2,7 +2,7 @@
 
 DEV-71 extends the Day 0 workflow from P2.4. The requirements are in
 [DEV-71](https://linear.app/psols/issue/DEV-71/marksharc-p241-enhance-installer)
-and [MARKSHARC-SPEC](MARKSHARC-SPEC.md) §§6.6, 6.15 and 10. It builds on the
+and [MARKSHARC-SPEC](../MARKSHARC-SPEC.md) §§6.6, 6.15 and 10. It builds on the
 merged installer, Bash environment and Fish startup work.
 
 ## Bash backups

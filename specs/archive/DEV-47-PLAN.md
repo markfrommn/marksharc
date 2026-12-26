@@ -1,6 +1,6 @@
 # DEV-47 User documentation, spec rewrite and legacy closeout
 
-Deliver P2.7 from [MARKSHARC-PLAN.md](MARKSHARC-PLAN.md): the documents users and contributors
+Deliver P2.7 from [MARKSHARC-PLAN.md](../MARKSHARC-PLAN.md): the documents users and contributors
 need, a specification agents can use, and the closeout of the legacy bug and gap lists.
 
 ## Decisions

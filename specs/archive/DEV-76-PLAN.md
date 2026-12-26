@@ -1,7 +1,7 @@
 # DEV-76 implementation plan
 
-Implement [LAUNCH-SPEC.md](LAUNCH-SPEC.md) section 9 under
-[MARKSHARC-SPEC.md](MARKSHARC-SPEC.md). [LAUNCH-PLAN.md](LAUNCH-PLAN.md)
+Implement [LAUNCH-SPEC.md](../LAUNCH-SPEC.md) section 9 under
+[MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md). [LAUNCH-PLAN.md](../LAUNCH-PLAN.md)
 P3.9.4 defines this unit; DEV-75 is merged in the starting commit.
 
 1. Confirm the pre-implementation gate on sol: run a command after interactive

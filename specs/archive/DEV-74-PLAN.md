@@ -1,6 +1,6 @@
 # DEV-74 implementation plan
 
-Implement [LAUNCH-SPEC.md](LAUNCH-SPEC.md) sections 5.5, 6, 7, and 10 under [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md) sections 6.6, 6.11, 8, and 10. DEV-79 supplies the adapter, picker, and host inventory interfaces. [LAUNCH-PLAN.md](LAUNCH-PLAN.md) P3.9.2 defines the delivery boundary.
+Implement [LAUNCH-SPEC.md](../LAUNCH-SPEC.md) sections 5.5, 6, 7, and 10 under [MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md) sections 6.6, 6.11, 8, and 10. DEV-79 supplies the adapter, picker, and host inventory interfaces. [LAUNCH-PLAN.md](../LAUNCH-PLAN.md) P3.9.2 defines the delivery boundary.
 
 1. Add the default-enabled `launch` module and a write-once `launch-session` executable. Parse both syntaxes into one request, preserving every argument after the command. Reject conflicting forms, invalid choices and reserved environment names before discovery. Load the module options from the resolved overlay and use the shared hosts inventory and picker.
 2. Resolve a launch in a live nested instance, a running instance by preference, or an installed autostart kind. Validate tmux pane ownership against the caller's terminal when available. Resolve remote machines against each candidate instance. Ask only when eligible choices remain ambiguous. Use the adapter interface for placement, dry run and creation. Exercise selection and all four statuses with CLI stubs.

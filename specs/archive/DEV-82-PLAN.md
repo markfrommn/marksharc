@@ -1,6 +1,6 @@
 # DEV-82 Bash native modules and workflow parity
 
-Implement L2.3 from [BASH-SPEC.md](BASH-SPEC.md) on the runtime and caller-state wrappers from DEV-80. [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md) sections 6, 7 and 10 govern the public module surface. [LAUNCH-SPEC.md](LAUNCH-SPEC.md) sections 6.4, 7 and 9 govern launch and worktree integration.
+Implement L2.3 from [BASH-SPEC.md](../BASH-SPEC.md) on the runtime and caller-state wrappers from DEV-80. [MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md) sections 6, 7 and 10 govern the public module surface. [LAUNCH-SPEC.md](../LAUNCH-SPEC.md) sections 6.4, 7 and 9 govern launch and worktree integration.
 
 ## Navigation
 

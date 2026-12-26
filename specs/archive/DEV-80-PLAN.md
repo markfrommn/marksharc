@@ -1,6 +1,6 @@
 # DEV-80 Bash runtime implementation plan
 
-The approved [Bash specification](BASH-SPEC.md) and [MarkSharc specification](MARKSHARC-SPEC.md#616-interactive-bash) govern this unit. Reuse the installed Bash stubs and the shared zsh renderer. Keep Bash 3.2 and `BASH_ENV` on the quiet environment entry point. The interactive path requires Bash 4.4+, both TTYs, and an interactive session classification.
+The approved [Bash specification](../BASH-SPEC.md) and [MarkSharc specification](../MARKSHARC-SPEC.md#616-interactive-bash) govern this unit. Reuse the installed Bash stubs and the shared zsh renderer. Keep Bash 3.2 and `BASH_ENV` on the quiet environment entry point. The interactive path requires Bash 4.4+, both TTYs, and an interactive session classification.
 
 ## Render and lifecycle
 

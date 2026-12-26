@@ -1,6 +1,6 @@
 # DEV-53 multiplexer adapters
 
-Implements [§6.13 and §10](MARKSHARC-SPEC.md) and [P3.5](MARKSHARC-PLAN.md) for [DEV-53](https://linear.app/psols/issue/DEV-53/marksharc-p35-multiplexer-adapters-and-mux-aware-x11-and-ssh-auth-sock).
+Implements [§6.13 and §10](../MARKSHARC-SPEC.md) and [P3.5](../MARKSHARC-PLAN.md) for [DEV-53](https://linear.app/psols/issue/DEV-53/marksharc-p35-multiplexer-adapters-and-mux-aware-x11-and-ssh-auth-sock).
 
 ## Approach
 

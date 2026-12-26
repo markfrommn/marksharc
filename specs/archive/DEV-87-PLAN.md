@@ -1,7 +1,7 @@
 # DEV-87 Carapace managed spec wiring, lifecycle, and end-to-end parity
 
-Deliver L8.3 from [COMPLETION-PLAN.md](COMPLETION-PLAN.md) under [MARKSHARC-SPEC.md](MARKSHARC-SPEC.md)
-and [COMPLETION-SPEC.md](COMPLETION-SPEC.md) (sections 6 and 8).
+Deliver L8.3 from [COMPLETION-PLAN.md](../COMPLETION-PLAN.md) under [MARKSHARC-SPEC.md](../MARKSHARC-SPEC.md)
+and [COMPLETION-SPEC.md](../COMPLETION-SPEC.md) (sections 6 and 8).
 
 ## Scope
 
