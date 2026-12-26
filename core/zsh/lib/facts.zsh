@@ -67,7 +67,7 @@ _ms_group_name() {
     return 0
 }
 
-# Private-group users get a group-writable umask; everyone else, and root, 022.
+# Private-group users get a group-writable umask; everyone else, and root, 027.
 _ms_umask() {
-    if [[ -n $gstr && $gstr == $ustr && $uid != 0 ]]; then umask 002; else umask 022; fi
+    if [[ -n $gstr && $gstr == $ustr && $uid != 0 ]]; then umask 007; else umask 027; fi
 }
